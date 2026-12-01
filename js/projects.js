@@ -316,6 +316,10 @@ const renderProjects = (projects, category) => {
     const workGrid1 = document.getElementById('works-grid-1');
     const workGrid2 = document.getElementById('works-grid-2');
 
+    // Project pages load this file only for the project nav and have no grid.
+    // Throwing here would stop i18n.js before it wires the EN/ES toggle.
+    if (!workGrid1 || !workGrid2) return;
+
     workGrid1.innerHTML = "";
     workGrid2.innerHTML = "";
 
