@@ -135,6 +135,26 @@ html.skeleton-text-loading .panel-contact .circle {
   animation: img-skeleton-shimmer 1.4s ease-in-out infinite;
 }
 
+/* Embedded video (masterclass pages): the 16:9 frame shimmers while the
+   player loads behind it */
+html.skeleton-text-loading .wf-section .responsive-embed {
+  border-radius: 8px;
+  background-color: var(--skeleton-base);
+  background-image: linear-gradient(
+    100deg,
+    var(--skeleton-base) 20%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 80%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: img-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+html.skeleton-text-loading .wf-section .responsive-embed iframe {
+  visibility: hidden;
+}
+
 html.skeleton-text-loading .panel-contact .panel-contact-icon,
 html.skeleton-text-loading .panel-contact .circle-wave-1,
 html.skeleton-text-loading .panel-contact .circle-wave-2 {
@@ -236,6 +256,7 @@ html.skeleton-nav-loading .navbar .menu-button .menu-icon {
   html.skeleton-nav-loading .navbar .lang-toggle,
   html.skeleton-nav-loading .navbar .menu-button .menu-icon,
   html.skeleton-text-loading .panel-contact .circle,
+  html.skeleton-text-loading .wf-section .responsive-embed,
   html.skeleton-text-loading .wf-section .tag-badge.job-badge,
   html.skeleton-text-loading #project-btns .tag-badge,
   html.skeleton-text-loading .wf-section:not(.footer-section) :is(h1, h2, h3, h4, h5, h6, p, li, figcaption, .hero-v1-text, .dynamic-text-wrapper, .skill-text, .text-label, .panel-service, .panel-text-label, .panel-email, .work-decription, .work-block-info, .w-richtext, .breadcrumbs-link > div:first-child) {
