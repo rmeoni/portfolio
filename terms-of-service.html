@@ -43,6 +43,8 @@
       if (saved !== 'light') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
+      // No shared choice yet: share the theme shown here, so Glue opens the same
+      if (!/(?:^|;\s*)theme=/.test(document.cookie)) document.cookie = 'theme=' + (saved === 'light' ? 'light' : 'dark') + '; path=/; max-age=31536000; SameSite=Lax' + (/(^|\.)uxrodrigo\.com$/.test(location.hostname) ? '; domain=uxrodrigo.com; Secure' : '');
     })();
   </script>
 

@@ -20,6 +20,8 @@
       var theme = 'dark';
       try { if (((document.cookie.match(/(?:^|;\s*)theme=(light|dark)/) || [])[1] || localStorage.getItem('theme')) === 'light') theme = 'light'; } catch (e) {}
       document.documentElement.setAttribute('data-theme', theme);
+      // No shared choice yet: share the theme shown here, so Glue opens the same
+      if (!/(?:^|;\s*)theme=/.test(document.cookie)) document.cookie = 'theme=' + theme + '; path=/; max-age=31536000; SameSite=Lax' + (/(^|\.)uxrodrigo\.com$/.test(location.hostname) ? '; domain=uxrodrigo.com; Secure' : '');
     })();
   </script>
 </head>
