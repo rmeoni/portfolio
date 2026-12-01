@@ -18,7 +18,7 @@
     /* Same theme and language keys as the rest of uxrodrigo.com: dark unless the visitor chose light. */
     (function () {
       var theme = 'dark';
-      try { if (localStorage.getItem('theme') === 'light') theme = 'light'; } catch (e) {}
+      try { if (((document.cookie.match(/(?:^|;\s*)theme=(light|dark)/) || [])[1] || localStorage.getItem('theme')) === 'light') theme = 'light'; } catch (e) {}
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
@@ -213,6 +213,7 @@
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (err) {}
+      document.cookie = 'theme=' + next + '; path=/; max-age=31536000; SameSite=Lax' + (/(^|\.)uxrodrigo\.com$/.test(location.hostname) ? '; domain=uxrodrigo.com; Secure' : '');
       syncTheme();
     }
     if (e.target.closest('[data-lang-toggle]')) {

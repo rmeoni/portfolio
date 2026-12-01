@@ -86,7 +86,8 @@
   <!-- Prevent flash of wrong theme — must run before first paint -->
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
+      // Shared with glue.uxrodrigo.com through a cookie on the parent domain
+      var saved = (document.cookie.match(/(?:^|;\s*)theme=(light|dark)/) || [])[1] || localStorage.getItem('theme');
       if (saved !== 'light') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
@@ -1112,6 +1113,7 @@
           var nowDark = document.documentElement.getAttribute('data-theme') !== 'dark';
           applyTheme(nowDark);
           localStorage.setItem('theme', nowDark ? 'dark' : 'light');
+          document.cookie = 'theme=' + (nowDark ? 'dark' : 'light') + '; path=/; max-age=31536000; SameSite=Lax' + (/(^|\.)uxrodrigo\.com$/.test(location.hostname) ? '; domain=uxrodrigo.com; Secure' : '');
         });
       });
     })();
