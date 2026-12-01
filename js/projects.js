@@ -289,6 +289,19 @@ const projects = {
         buttonText: 'Watch Video',
         buttonText_es: 'Ver Video',
         target: "_self"
+    },
+    ixdf_meet10: {
+        title: 'Interaction Design Foundation (IxDF) Guatemala City Meet #10: Design Systems + AI: Foundations That Scale - Masterclass by Rodrigo Meoño',
+        title_es: 'Interaction Design Foundation (IxDF) Guatemala City Meet #10: Design Systems + IA: Fundamentos que Escalan - Masterclass por Rodrigo Meoño',
+        category: 'Masterclasses',
+        description: 'Design systems are the foundation for building consistent, scalable, and maintainable products, and AI is changing the way we build them. A virtual masterclass for all levels by Rodrigo Meoño, Sr. UX Developer and Country Manager @ IxDF Guatemala, covering design system fundamentals, design audits, Sticker Sheets in Figma, and AI tools that speed up the process.',
+        description_es: 'Los sistemas de diseño son la base para construir productos consistentes, escalables y fáciles de mantener, y la IA está cambiando la forma en que los construimos. Una masterclass virtual para todos los niveles por Rodrigo Meoño, Sr. UX Developer y Country Manager @ IxDF Guatemala, sobre fundamentos de sistemas de diseño, auditorías de diseño, Sticker Sheets en Figma y herramientas de IA que aceleran el proceso.',
+        link: './videos/ixdf-meet-10/index.html',
+        image: './images/portfolio-thumb-32.png',
+        image_dark: './images/portfolio-thumb-32-dark.png',
+        buttonText: 'Watch Video',
+        buttonText_es: 'Ver Video',
+        target: "_self"
     }
 }
 

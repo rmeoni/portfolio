@@ -11,8 +11,9 @@
 
     // Order comes directly from the projects object — no separate array to maintain
     const projectOrder = Object.keys(projects);
-    const currentFile = window.location.pathname.split('/').pop();
-    const currentKey = projectOrder.find(key => projects[key].link.includes(currentFile));
+    // Match on the full relative path: several pages share a file name (videos/*/index.html)
+    const currentPath = window.location.pathname;
+    const currentKey = projectOrder.find(key => currentPath.endsWith(projects[key].link.replace(/^\.\//, '')));
     const currentIndex = projectOrder.indexOf(currentKey);
 
     if (currentIndex === -1) return;
