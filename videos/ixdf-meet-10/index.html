@@ -109,6 +109,24 @@
       </div>
     </div>
   </div>
+  <div class="promo-bar" id="promo-bar">
+    <a class="promo-bar__link" href="https://ixdf.org/why-learn-design-with-ixdf?r=rodrigo-meono" target="_blank"
+      rel="noopener" data-i18n-html="ixdf-promo-link">Get 3 months of free IxDF membership<span class="visually-hidden"> (opens in a new tab)</span></a>
+    <button class="promo-bar__close" type="button" aria-label="Close banner" data-i18n-label="ixdf-promo-close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <script>
+    /* Promo bar: remembers a close in this browser only */
+    (function () {
+      var bar = document.getElementById('promo-bar');
+      try { if (localStorage.getItem('ixdfPromoClosed') === '1') { bar.remove(); return; } } catch (e) {}
+      bar.querySelector('.promo-bar__close').addEventListener('click', function () {
+        bar.remove();
+        try { localStorage.setItem('ixdfPromoClosed', '1'); } catch (e) {}
+      });
+    })();
+  </script>
   <div class="page-wrapper">
     <div class="back-to-top">
       <div id="Top" data-w-id="e50e162b-5882-30aa-810d-4c4db386814c" class="top"></div>

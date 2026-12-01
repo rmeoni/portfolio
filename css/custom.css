@@ -1353,3 +1353,114 @@ button.tag-badge.activeBtn::before {
     transition: none;
   }
 }
+
+/* ==============================================
+   PROMO BAR
+   Slim announcement bar under the fixed navbar. It scrolls away with
+   the page and pushes the page header down by its own height.
+   Glue: navy is for action (never a large coral background), so it uses
+   the primary action tokens, which switch in dark mode.
+   ============================================== */
+:root {
+  --promo-bar-height: 40px;
+  --promo-bar-top: 96px;            /* navbar height, per breakpoint */
+}
+
+.promo-bar {
+  position: absolute;
+  top: var(--promo-bar-top);
+  left: 0;
+  right: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--promo-bar-height);
+  padding: 0 48px;
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-fg);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.promo-bar__link,
+[data-theme="dark"] .promo-bar__link {
+  color: var(--color-action-primary-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.promo-bar__link:hover,
+[data-theme="dark"] .promo-bar__link:hover {
+  color: var(--color-action-primary-fg);
+  text-decoration-thickness: 2px;
+}
+
+.promo-bar__close {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.promo-bar__close:hover {
+  background-color: var(--color-action-primary-bg-hover);
+}
+
+.promo-bar__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* On the navy bar the coral ring would be hard to see: use the text color */
+.promo-bar__link:focus-visible,
+.promo-bar__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.promo-bar ~ .page-wrapper .top-section {
+  padding-top: calc(128px + var(--promo-bar-height));
+}
+
+@media screen and (max-width: 991px) {
+  :root { --promo-bar-top: 72px; }
+  .promo-bar ~ .page-wrapper .top-section { padding-top: calc(120px + var(--promo-bar-height)); }
+}
+
+@media screen and (max-width: 767px) {
+  :root { --promo-bar-top: 64px; }
+  .promo-bar ~ .page-wrapper .top-section { padding-top: calc(96px + var(--promo-bar-height)); }
+}
+
+@media screen and (max-width: 479px) {
+  :root { --promo-bar-top: 72px; }
+  .promo-bar { padding: 8px 48px 8px 16px; }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
