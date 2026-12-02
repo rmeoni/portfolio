@@ -1438,9 +1438,15 @@ button.tag-badge.activeBtn::before {
   padding-top: calc(128px + var(--promo-bar-height));
 }
 
+/* Home: the hero's top padding scales with the viewport (Webflow) */
+.promo-bar ~ .page-wrapper .hero-v1-section {
+  padding-top: calc(12vw + var(--promo-bar-height));
+}
+
 @media screen and (max-width: 991px) {
   :root { --promo-bar-top: 72px; }
   .promo-bar ~ .page-wrapper .top-section { padding-top: calc(120px + var(--promo-bar-height)); }
+  .promo-bar ~ .page-wrapper .hero-v1-section { padding-top: calc(20vw + var(--promo-bar-height)); }
 }
 
 @media screen and (max-width: 767px) {
@@ -1451,6 +1457,7 @@ button.tag-badge.activeBtn::before {
 @media screen and (max-width: 479px) {
   :root { --promo-bar-top: 72px; }
   .promo-bar { padding: 8px 48px 8px 16px; }
+  .promo-bar ~ .page-wrapper .hero-v1-section { padding-top: calc(32vw + var(--promo-bar-height)); }
 }
 
 .visually-hidden {
