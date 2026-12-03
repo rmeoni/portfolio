@@ -106,6 +106,7 @@ const projects = {
         target: "_self"
     },
     cafedonlucas: {
+        hidden: true, // CRO: hidden from the grid and the prev/next nav
         title: "Coffee Shop UX Research/Design",
         title_es: "Investigación/Diseño UX para Café",
         category: "CRO",
@@ -134,6 +135,7 @@ const projects = {
     },
     */
     mwd: {
+        hidden: true, // CRO: hidden from the grid and the prev/next nav
         title: 'Mit Was Drin UI/UX Design',
         title_es: 'Mit Was Drin: Diseño UI/UX',
         category: 'CRO',
@@ -324,7 +326,7 @@ const renderProjects = (projects, category) => {
     workGrid2.innerHTML = "";
 
     const filteredProjects = Object.entries(projects).filter(
-        ([, data]) => data.category === category
+        ([, data]) => data.category === category && !data.hidden
     );
 
     filteredProjects.forEach(([, data], index) => {

@@ -10,7 +10,7 @@
     if (typeof projects === 'undefined') return;
 
     // Order comes directly from the projects object — no separate array to maintain
-    const projectOrder = Object.keys(projects);
+    const projectOrder = Object.keys(projects).filter(key => !projects[key].hidden);
     // Match on the full relative path: several pages share a file name (videos/*/index.html)
     const currentPath = window.location.pathname;
     const currentKey = projectOrder.find(key => currentPath.endsWith(projects[key].link.replace(/^\.\//, '')));
