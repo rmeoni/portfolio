@@ -58,8 +58,9 @@ img.img-skeleton.company-logo-img {
   border-radius: 12px !important;
 }
 
-/* Profile photo: circular placeholder */
-img.img-skeleton.hero-v1-photo {
+/* Profile photos (home and booking pages): circular placeholder */
+img.img-skeleton.hero-v1-photo,
+img.img-skeleton.bc-hero-photo {
   border-radius: 50% !important;
 }
 

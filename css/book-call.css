@@ -44,6 +44,25 @@
   color: var(--bc-muted);
 }
 
+.bc-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.bc-hero-row .bc-hero {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 0;
+}
+
+.bc-hero-photo {
+  flex: 0 0 auto;
+  width: 240px;
+  height: 240px;
+}
+
 /* ---------- Booking grid ---------- */
 .bc-grid {
   display: grid;
@@ -575,6 +594,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .bc-hero-photo {
+    width: 180px;
+    height: 180px;
+  }
+
   .bc-form-card {
     grid-column: 1 / -1;
   }
@@ -589,6 +613,17 @@
 }
 
 @media (max-width: 767px) {
+  .bc-hero-row {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .bc-hero-photo {
+    width: 120px;
+    height: 120px;
+  }
+
   .bc-grid {
     grid-template-columns: 1fr;
   }
