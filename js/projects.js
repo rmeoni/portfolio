@@ -29,7 +29,7 @@ const projects = {
     yotaxi: {
         title: 'YoTaxi of SF App: UX Design',
         title_es: 'YoTaxi de SF App: Diseño UX',
-        category: 'UX Design',
+        category: ['UX Design', 'Development'],
         description: 'YoTaxi of San Francisco was facing challenges with their user experience. I supported them by redesigning their app using the Design Thinking methodology. We conducted user research and a foundational usability study, defined key goals, collaborated with stakeholders to ideate solutions, and prototyped a new design in Figma. I also integrated Sentry to monitor real-time errors and track key metrics — ride creation, cancellation, and duration — across iOS and Android, using that data to drive targeted improvements.',
         description_es: 'YoTaxi de San Francisco enfrentaba desafíos con su experiencia de usuario. Los apoyé rediseñando su app mediante Design Thinking. Realizamos investigación de usuarios, un estudio de usabilidad, definimos objetivos clave, colaboramos con stakeholders para idear soluciones y prototipamos un nuevo diseño en Figma. También integré Sentry para monitorear errores en tiempo real y rastrear métricas clave — creación, cancelación y duración de viajes — en iOS y Android, usando esos datos para impulsar mejoras concretas.',
         link: './detail_project_yotaxi.html',
@@ -42,7 +42,7 @@ const projects = {
     gflow: {
         title: 'GFlow: UX Design',
         title_es: 'GFlow: Diseño UX',
-        category: 'UX Design',
+        category: ['UX Design', 'Development'],
         description: 'As a UX Developer at a Guatemalan non-profit with over 4,000 employees, I helped redesign their in-house apps using the Design Thinking approach to enhance the user experience for their group-loan operations. My role included conducting organization-wide research to empathize with users, defining key pain points, and ideating solutions with a team of six developers and various stakeholders. I then prototyped and tested the designs with real users. The final solution improved the user experience by 150% according to feedback and saved the company over 10,000 man-hours per month.',
         description_es: 'Como Desarrollador UX en una ONG guatemalteca con más de 4,000 empleados, ayudé a rediseñar sus apps internas con Design Thinking. Mi rol incluyó investigación organizacional, definición de puntos de dolor e ideación con un equipo de seis desarrolladores. La solución final mejoró la experiencia en un 150% y ahorró más de 10,000 horas-hombre al mes.',
         link: './detail_project_gflow.html',
@@ -92,29 +92,28 @@ const projects = {
         buttonText_es: 'Ver caso de estudio',
         target: '_self'
     },
+    cafedonlucas: {
+        title: "Café Don Lucas",
+        title_es: "Café Don Lucas",
+        category: "Development",
+        description: "In this project, I applied the Design Thinking approach to design and develop a DTC e-commerce experience for a coffee brand. I conducted UX research, prototyped in Figma, developed in React, and used A/B testing, Google Analytics 4 event tracking, and LTV/CAC analysis to increase conversion rates and grow the customer base.",
+        description_es: "En este proyecto apliqué Design Thinking para diseñar y desarrollar una experiencia de e-commerce DTC para una marca de café. Realicé investigación UX, prototipé en Figma, desarrollé en React y utilicé A/B testing, seguimiento de eventos en Google Analytics 4 y análisis de LTV/CAC para aumentar las tasas de conversión.",
+        link: "./detail_project_coffee_ux.html",
+        image: "images/portfolio-thumb-7.png",
+        image_dark: "images/portfolio-thumb-7-dark.png",
+        buttonText: 'View case study',
+        buttonText_es: 'Ver caso de estudio',
+        target: "_self"
+    },
     prestio: {
         title: "Prestio App 3-Day Challenge: UX Design & Development",
         title_es: "Reto de 3 Días App Prestio: Diseño UX y Desarrollo",
-        category: "UX Design",
+        category: ["UX Design", "Development"],
         description: "I was challenged to conduct UX Design and Development in just 3 days for an app that allows users to manage their loans and services in a secure and easy way. I used the Design Thinking approach to empathize with the user, define the problem, ideate solutions, prototype, and test. I then developed the concept using React.js.",
         description_es: "Tuve el reto de realizar Diseño UX y Desarrollo en solo 3 días para una app que permite a los usuarios gestionar sus préstamos y servicios de forma segura y sencilla. Usé Design Thinking para empatizar con el usuario, definir el problema, idear soluciones, prototipar y testear. Luego desarrollé el concepto con React.js.",
         link: "./detail_project_prestio.html",
         image: "images/portfolio-thumb-20.png",
         image_dark: "images/portfolio-thumb-20-dark.png",
-        buttonText: 'View case study',
-        buttonText_es: 'Ver caso de estudio',
-        target: "_self"
-    },
-    cafedonlucas: {
-        hidden: true, // CRO: hidden from the grid and the prev/next nav
-        title: "Coffee Shop UX Research/Design",
-        title_es: "Investigación/Diseño UX para Café",
-        category: "CRO",
-        description: "In this project, I applied the Design Thinking approach to design and develop a DTC e-commerce experience for a coffee brand. I conducted UX research, prototyped in Figma, developed in React, and applied CRO strategies — including A/B testing, Google Analytics 4 event tracking, and LTV/CAC analysis — to increase conversion rates and grow the customer base.",
-        description_es: "En este proyecto apliqué Design Thinking para diseñar y desarrollar una experiencia de e-commerce DTC para una marca de café. Realicé investigación UX, prototipé en Figma, desarrollé en React y apliqué estrategias de CRO — incluyendo A/B testing, seguimiento de eventos en Google Analytics 4 y análisis de LTV/CAC — para aumentar las tasas de conversión.",
-        link: "./detail_project_coffee_ux.html",
-        image: "images/portfolio-thumb-7.png",
-        image_dark: "images/portfolio-thumb-7-dark.png",
         buttonText: 'View case study',
         buttonText_es: 'Ver caso de estudio',
         target: "_self"
@@ -325,8 +324,9 @@ const renderProjects = (projects, category) => {
     workGrid1.innerHTML = "";
     workGrid2.innerHTML = "";
 
+    // A project's category is one name, or an array when it belongs to several filters
     const filteredProjects = Object.entries(projects).filter(
-        ([, data]) => data.category === category && !data.hidden
+        ([, data]) => [].concat(data.category).includes(category) && !data.hidden
     );
 
     filteredProjects.forEach(([, data], index) => {

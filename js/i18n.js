@@ -84,7 +84,7 @@
 
       /* ── Panel ── */
       'panel-service-1': 'Design for<br>Web and Mobile',
-      'panel-service-2': 'HTML, CSS, <br>Javascript, React',
+      'panel-service-2': 'Full-Stack Development with HTML, CSS, <br>Javascript, React, SQL',
       'panel-service-3': 'Product <br>Mockups',
       'panel-cta':       "Let's get in touch!",
 
@@ -681,7 +681,7 @@
 
       /* ── Panel ── */
       'panel-service-1': 'Diseño para<br>Web y Móvil',
-      'panel-service-2': 'HTML, CSS, <br>Javascript, React',
+      'panel-service-2': 'Desarrollo Full-Stack con HTML, CSS, <br>Javascript, React, SQL',
       'panel-service-3': 'Maquetas de <br>Producto',
       'panel-cta':       '¡Pongámonos en contacto!',
 
