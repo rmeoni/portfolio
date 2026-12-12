@@ -307,7 +307,7 @@ const projects = {
 }
 
 // Tracks the currently active category so language switches can re-render
-let _currentCategory = 'UX Design';
+let _currentCategory = 'Development';
 
 const renderProjects = (projects, category) => {
     _currentCategory = category;
@@ -379,4 +379,4 @@ window.renderCurrentProjects = function () {
     renderProjects(projects, _currentCategory);
 };
 
-renderProjects(projects, "UX Design");
+renderProjects(projects, _currentCategory);
