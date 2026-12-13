@@ -174,20 +174,19 @@ const projects = {
         buttonText_es: 'Ver proyecto',
         target: "_self"
     },
-    /*
     zoho_google_api: {
         title: 'Zoho Inventory to Google Sheets API',
         title_es: 'API de Zoho Inventory a Google Sheets',
-        category: 'Javascript',
+        category: 'Development',
         description: 'A company was struggling with managing inventory in Zoho Inventory. I created a JavaScript that pulls new invoices via the Zoho Inventory API and pushes them to Google Sheets, allowing them to easily manage the data.',
         description_es: 'Una empresa tenía dificultades para gestionar su inventario en Zoho Inventory. Creé un script en JavaScript que extrae nuevas facturas a través de la API de Zoho Inventory y las envía a Google Sheets, permitiéndoles gestionar los datos fácilmente.',
         link: './detail_project_zoho_google_api.html',
         image: './images/portfolio-thumb-15.png',
+        image_dark: './images/portfolio-thumb-15-dark.png',
         buttonText: 'View project',
         buttonText_es: 'Ver proyecto',
         target: "_self"
     },
-    */
     gflow_rebranding: {
         title: 'GFlow Re-branding',
         title_es: 'Rediseño de Marca GFlow',
