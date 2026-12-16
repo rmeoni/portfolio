@@ -69,4 +69,4 @@ Then commit and push. While `bookingApiUrl` is empty, the page keeps the old req
 
 - **More calendars blocking time:** set `BUSY_CALENDAR_IDS` in `wrangler.toml` to a comma-separated list, for example `primary,work@company.com`. The account you authorized must be able to see their free/busy.
 - **Testing locally:** put the four secrets in `workers/booking/.dev.vars` (git-ignored) and run `npx wrangler dev`. Add `http://localhost:8787` (or wherever you serve the site) to `ALLOWED_ORIGINS`.
-- **Changing hours:** edit `RULES` in `src/index.js` and `CONFIG` in `js/book-call.js`, then redeploy the Worker and push the site.
+- **Changing hours:** edit `RULES` in `src/index.js` and `CONFIG` in `js/book-call.js` (including `minNoticeHours`/`maxNoticeHours`, the 24–48 hour booking window), then redeploy the Worker and push the site.

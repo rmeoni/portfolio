@@ -4,7 +4,7 @@
  *   GET  /availability?from=YYYY-MM-DD&to=YYYY-MM-DD
  *        → open slots (host calendar dates, Guatemala time), minus anything
  *          busy on Rodrigo's Google Calendar.
- *   POST /book  { name, email, guests[], message, start, tz, lang, honey, turnstileToken }
+ *   POST /book  { name, email, phone, guests[], message, start, tz, lang, honey, turnstileToken }
  *        → verifies Turnstile, re-checks the slot is free, creates the event
  *          with a Google Meet link and emails the invite to the visitor and
  *          any guests (up to MAX_GUESTS).
@@ -22,11 +22,25 @@ const RULES = {
   slots: ['09:00', '10:30', '13:00', '14:30', '16:00'],
   durationMinutes: 45,
   minNoticeHours: 24,
-  maxDaysAhead: 60,
+  maxNoticeHours: 48,                // nothing later than 48 hours from now is offered
 };
+
+// Widest from/to span /availability accepts. Slots past maxNoticeHours are
+// dropped anyway; this only stops absurd ranges (and keeps older cached
+// pages, which ask for 60 days, working).
+const MAX_QUERY_DAYS = 67;
 
 const MAX_GUESTS = 5;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// International format: + then country code and number, 7–15 digits (E.164)
+const PHONE_RE = /^\+[1-9]\d{6,14}$/;
+
+/** '+502 5555-1234', '(00502) 5555 1234' → '+50255551234'; '' if not valid. */
+function normalizePhone(raw) {
+  let p = String(raw || '').trim().replace(/[\s().\-]/g, '');
+  if (p.startsWith('00')) p = '+' + p.slice(2);
+  return PHONE_RE.test(p) ? p : '';
+}
 
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const CAL_API = 'https://www.googleapis.com/calendar/v3';
@@ -67,7 +81,7 @@ function slotStart(y, m, d, hhmm) {
 function candidateSlots(from, to) {
   const out = [];
   const earliest = Date.now() + RULES.minNoticeHours * 3600e3;
-  const latest = Date.now() + RULES.maxDaysAhead * 864e5;
+  const latest = Date.now() + RULES.maxNoticeHours * 3600e3;
   const day = new Date(Date.UTC(from.y, from.m, from.d));
   const end = new Date(Date.UTC(to.y, to.m, to.d));
   while (day <= end) {
@@ -131,10 +145,11 @@ async function busyTimes(env, timeMin, timeMax) {
   return busy;
 }
 
-async function createEvent(env, { start, name, email, guests, message, tz }) {
+async function createEvent(env, { start, name, email, phone, guests, message, tz }) {
   const end = new Date(start.getTime() + RULES.durationMinutes * 60e3);
   const calendarId = encodeURIComponent(env.CALENDAR_ID || 'primary');
-  const lines = [`Booked from uxrodrigo.com/book-a-call.html`, `Name: ${name}`, `Email: ${email}`];
+  // Google Calendar events have no phone field, so it goes in the description
+  const lines = [`Booked from uxrodrigo.com/book-a-call.html`, `Name: ${name}`, `Email: ${email}`, `Phone: ${phone}`];
   if (guests.length) lines.push(`Guests: ${guests.join(', ')}`);
   if (tz) lines.push(`Visitor time zone: ${tz}`);
   lines.push('', 'About the project:', message || '(no details provided)');
@@ -186,7 +201,7 @@ async function handleAvailability(request, env) {
   const to = parseDate(url.searchParams.get('to'));
   if (!from || !to) return json(request, env, { error: 'from and to are required (YYYY-MM-DD)' }, 400);
   const span = (Date.UTC(to.y, to.m, to.d) - Date.UTC(from.y, from.m, from.d)) / 864e5;
-  if (span < 0 || span > RULES.maxDaysAhead + 7) return json(request, env, { error: 'range too large' }, 400);
+  if (span < 0 || span > MAX_QUERY_DAYS) return json(request, env, { error: 'range too large' }, 400);
 
   const candidates = candidateSlots(from, to);
   let open = [];
@@ -214,6 +229,7 @@ async function handleBook(request, env) {
 
   const name = String(body.name || '').trim().slice(0, 100);
   const email = String(body.email || '').trim().slice(0, 200);
+  const phone = normalizePhone(String(body.phone || '').slice(0, 40));
   const message = String(body.message || '').trim().slice(0, 3000);
   const tz = String(body.tz || '').slice(0, 64);
   const start = new Date(String(body.start || ''));
@@ -223,6 +239,7 @@ async function handleBook(request, env) {
 
   if (!name) return json(request, env, { error: 'name_required' }, 400);
   if (!EMAIL_RE.test(email)) return json(request, env, { error: 'email_invalid' }, 400);
+  if (!phone) return json(request, env, { error: 'phone_invalid' }, 400);
 
   // Guests: array (or comma string) of emails; trimmed, de-duplicated,
   // without the visitor's own address, at most MAX_GUESTS
@@ -253,7 +270,7 @@ async function handleBook(request, env) {
   const busy = await busyTimes(env, start, end);
   if (overlaps(start, busy)) return json(request, env, { error: 'slot_taken' }, 409);
 
-  const event = await createEvent(env, { start, name, email, guests, message, tz });
+  const event = await createEvent(env, { start, name, email, phone, guests, message, tz });
   return json(request, env, {
     ok: true,
     start: start.toISOString(),

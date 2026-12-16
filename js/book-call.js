@@ -10,7 +10,9 @@
  *    confirms by email.
  *
  * Times are defined in Guatemala time and shown in the visitor's time zone.
- * Keep weekdays/slots/duration in sync with workers/booking/src/index.js.
+ * Only times within the next maxNoticeHours (48h) are shown or bookable;
+ * every other date is disabled.
+ * Keep weekdays/slots/duration/notice in sync with workers/booking/src/index.js.
  */
 (function () {
   var CONFIG = {
@@ -21,13 +23,15 @@
     slots: ['09:00', '10:30', '13:00', '14:30', '16:00'],
     durationMinutes: 45,
     minNoticeHours: 24,
-    maxDaysAhead: 60,
+    maxNoticeHours: 48,             // nothing later than 48 hours from now is offered
     workerUrl: 'https://soft-hill-c327.silent-king-b9bb.workers.dev/',
     // Booking Worker URL, e.g. 'https://uxrodrigo-booking.<subdomain>.workers.dev'
     // Leave empty to keep the request-by-email flow.
     bookingApiUrl: 'https://uxrodrigo-booking.silent-king-b9bb.workers.dev'
   };
   var LIVE = !!CONFIG.bookingApiUrl;
+  // Host calendar days that can hold a slot inside the booking window
+  var WINDOW_DAYS = Math.ceil(CONFIG.maxNoticeHours / 24) + 1;
 
   var root = document.getElementById('book-call');
   if (!root) return;
@@ -57,6 +61,7 @@
     snackbarClose: document.getElementById('bc-snackbar-close'),
     name: document.getElementById('bc-name'),
     email: document.getElementById('bc-email'),
+    phone: document.getElementById('bc-phone'),
     message: document.getElementById('bc-message'),
     guests: document.getElementById('bc-guests'),
     honey: document.getElementById('bc-company')
@@ -90,18 +95,45 @@
     return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
   }
 
+  function inWindow(dt) {
+    var t = dt.getTime();
+    return t >= Date.now() + CONFIG.minNoticeHours * 3600e3 &&
+      t <= Date.now() + CONFIG.maxNoticeHours * 3600e3;
+  }
+
   function slotsFor(y, m, d) {
     if (LIVE) {
       var list = live.slots && live.slots[hostKey(y, m, d)];
-      return list ? list.filter(function (dt) { return dt.getTime() > Date.now(); }) : [];
+      return list ? list.filter(inWindow) : [];
     }
     var weekday = new Date(Date.UTC(y, m, d)).getUTCDay();
     if (CONFIG.weekdays.indexOf(weekday) === -1) return [];
-    var earliest = Date.now() + CONFIG.minNoticeHours * 3600e3;
-    var latest = Date.now() + CONFIG.maxDaysAhead * 864e5;
     return CONFIG.slots
       .map(function (s) { return slotStart(y, m, d, s); })
-      .filter(function (dt) { return dt.getTime() >= earliest && dt.getTime() <= latest; });
+      .filter(inWindow);
+  }
+
+  function windowDays() {
+    var today = hostToday(), out = [];
+    for (var i = 0; i <= WINDOW_DAYS; i++) {
+      var dt = new Date(Date.UTC(today.y, today.m, today.d + i));
+      out.push({ y: dt.getUTCFullYear(), m: dt.getUTCMonth(), d: dt.getUTCDate() });
+    }
+    return out;
+  }
+
+  /* Phone: required, international format (+ country code). Spaces,
+     dashes, dots and parentheses are allowed; a leading 00 counts as +.
+     Returns E.164 ('+50255551234') or '' when invalid. The Worker checks
+     the same rule. */
+  function normalizePhone(raw) {
+    var p = String(raw || '').trim().replace(/[\s().\-]/g, '');
+    if (p.indexOf('00') === 0) p = '+' + p.slice(2);
+    return /^\+[1-9]\d{6,14}$/.test(p) ? p : '';
+  }
+  function checkPhone() {
+    var v = els.phone.value.trim();
+    els.phone.setCustomValidity(v && !normalizePhone(v) ? t('book-phone-invalid') : '');
   }
 
   function fmtTime(date, tz) {
@@ -213,7 +245,14 @@
       return;
     }
     if (!state.day) {
-      els.slotsDate.textContent = t('book-pick-date');
+      var none = !windowDays().some(function (d) { return slotsFor(d.y, d.m, d.d).length; });
+      els.slotsDate.textContent = none ? '' : t('book-pick-date');
+      if (none) {
+        var empty = document.createElement('p');
+        empty.className = 'bc-empty';
+        empty.textContent = t('book-none-open');
+        els.slots.appendChild(empty);
+      }
       return;
     }
     els.slotsDate.textContent = hostDateLabel(state.day);
@@ -262,6 +301,8 @@
     els.next.setAttribute('aria-label', t('book-next'));
     els.name.placeholder = t('book-name-ph');
     els.email.placeholder = t('book-email-ph');
+    els.phone.placeholder = t('book-phone-ph');
+    if (els.phone.value) checkPhone();
     els.message.placeholder = t('book-message-ph');
     els.guests.placeholder = t('book-guests-ph');
     if (LIVE) {
@@ -306,7 +347,9 @@
     clearError();
 
     if (!state.slot) { showError(t('book-need-slot')); return; }
+    checkPhone();
     if (!els.form.reportValidity()) return;
+    var phone = normalizePhone(els.phone.value);
     var guests = guestList();
     if (guests.length > MAX_GUESTS) { showError(t('book-guests-too-many')); els.guests.focus(); return; }
 
@@ -321,6 +364,7 @@
       'Requested time, ' + CONFIG.hostLabel + ': ' + hostWhen,
       "Visitor's time" + (visitorTz ? ' (' + visitorTz + ')' : '') + ': ' + visitorWhen,
       'Length: ' + CONFIG.durationMinutes + ' minutes',
+      'Phone: ' + phone,
       'Guests: ' + (guests.length ? guests.join(', ') : '(none)'),
       '',
       'About the project:',
@@ -331,7 +375,7 @@
     els.submit.textContent = t('book-sending');
 
     if (LIVE) {
-      await submitLive(start, visitorWhen, about, guests);
+      await submitLive(start, visitorWhen, about, guests, phone);
       return;
     }
 
@@ -370,7 +414,7 @@
     }
   });
 
-  async function submitLive(start, visitorWhen, about, guests) {
+  async function submitLive(start, visitorWhen, about, guests, phone) {
     var email = els.email.value.trim();
     try {
       var res = await fetch(CONFIG.bookingApiUrl.replace(/\/$/, '') + '/book', {
@@ -379,6 +423,7 @@
         body: JSON.stringify({
           name: els.name.value.trim(),
           email: email,
+          phone: phone,
           message: about,
           guests: guests,
           start: start.toISOString(),
@@ -394,6 +439,9 @@
           showError(t('book-slot-taken'));
           state.slot = null;
           loadAvailability();
+        } else if (data && data.error === 'phone_invalid') {
+          showError(t('book-phone-invalid'));
+          els.phone.focus();
         } else if (data && data.error === 'captcha_failed') {
           showError(t('book-captcha-failed'));
         } else {
@@ -534,11 +582,10 @@
   // Pre-select the first day that has open slots (unless the current one still does)
   function selectFirstAvailable() {
     if (state.day && slotsFor(state.day.y, state.day.m, state.day.d).length) return;
-    var today = hostToday();
     state.day = null;
-    for (var i = 0; i <= CONFIG.maxDaysAhead; i++) {
-      var dt = new Date(Date.UTC(today.y, today.m, today.d + i));
-      var day = { y: dt.getUTCFullYear(), m: dt.getUTCMonth(), d: dt.getUTCDate() };
+    var days = windowDays();
+    for (var i = 0; i < days.length; i++) {
+      var day = days[i];
       if (slotsFor(day.y, day.m, day.d).length) {
         state.day = day;
         state.viewYear = day.y;
@@ -551,7 +598,7 @@
   // Live mode: fetch open times from the booking Worker (Google Calendar)
   async function loadAvailability() {
     var today = hostToday();
-    var end = new Date(Date.UTC(today.y, today.m, today.d + CONFIG.maxDaysAhead));
+    var end = new Date(Date.UTC(today.y, today.m, today.d + WINDOW_DAYS));
     var url = CONFIG.bookingApiUrl.replace(/\/$/, '') + '/availability?from=' + hostKey(today.y, today.m, today.d) +
       '&to=' + hostKey(end.getUTCFullYear(), end.getUTCMonth(), end.getUTCDate());
     try {
@@ -580,6 +627,7 @@
     state.viewYear = today.y;
     state.viewMonth = today.m;
     selectFirstAvailable();
+    els.phone.addEventListener('input', checkPhone);
     els.prev.addEventListener('click', function () { shiftMonth(-1); });
     els.next.addEventListener('click', function () { shiftMonth(1); });
     syncThemeImages();
