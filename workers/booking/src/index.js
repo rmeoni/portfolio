@@ -21,12 +21,12 @@ const RULES = {
   weekdays: [1, 2, 3, 4, 5],         // 0 = Sunday … 6 = Saturday
   slots: ['09:00', '10:30', '13:00', '14:30', '16:00'],
   durationMinutes: 45,
-  minNoticeHours: 24,
-  maxNoticeHours: 48,                // nothing later than 48 hours from now is offered
+  businessDaysAhead: 2,              // bookable days: the next N weekdays, starting tomorrow
+  minNoticeHours: 24,                // and each slot at least this far from now
 };
 
-// Widest from/to span /availability accepts. Slots past maxNoticeHours are
-// dropped anyway; this only stops absurd ranges (and keeps older cached
+// Widest from/to span /availability accepts. Slots outside the bookable
+// days are dropped anyway; this only stops absurd ranges (and keeps older cached
 // pages, which ask for 60 days, working).
 const MAX_QUERY_DAYS = 67;
 
@@ -77,18 +77,29 @@ function slotStart(y, m, d, hhmm) {
   return new Date(Date.UTC(y, m, d, h - RULES.hostUtcOffset, min));
 }
 
+/** Host-date timestamps (UTC midnight) of the next N business days after today. */
+function bookableDays() {
+  const now = new Date(Date.now() + RULES.hostUtcOffset * 3600e3);
+  const out = [];
+  for (let i = 1; out.length < RULES.businessDaysAhead && i <= 14; i++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i));
+    if (RULES.weekdays.includes(d.getUTCDay())) out.push(d.getTime());
+  }
+  return out;
+}
+
 /** Every candidate slot start (Date) between two host dates, inclusive. */
 function candidateSlots(from, to) {
   const out = [];
+  const allowed = bookableDays();
   const earliest = Date.now() + RULES.minNoticeHours * 3600e3;
-  const latest = Date.now() + RULES.maxNoticeHours * 3600e3;
   const day = new Date(Date.UTC(from.y, from.m, from.d));
   const end = new Date(Date.UTC(to.y, to.m, to.d));
   while (day <= end) {
-    if (RULES.weekdays.includes(day.getUTCDay())) {
+    if (allowed.includes(day.getTime())) {
       for (const s of RULES.slots) {
         const start = slotStart(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), s);
-        if (start.getTime() >= earliest && start.getTime() <= latest) out.push(start);
+        if (start.getTime() >= earliest) out.push(start);
       }
     }
     day.setUTCDate(day.getUTCDate() + 1);
