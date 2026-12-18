@@ -578,6 +578,11 @@ html.text-scaled .g-card__title {
 
 /* Phones: bottom sheet over a dimmed page */
 @media screen and (max-width: 767px) {
+  /* Clear of the browser bar and the home indicator */
+  .a11y-fab {
+    bottom: 40px;
+  }
+
   .a11y-panel {
     inset: auto 0 0 0;
     width: 100%;
