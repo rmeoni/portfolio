@@ -81,8 +81,6 @@
 .button-secondary:focus-visible,
 .tag-badge:focus-visible,
 .top-button:focus-visible,
-.dark-mode-toggle:focus-visible,
-.lang-toggle:focus-visible,
 .w-nav-button:focus-visible,
 .w-dropdown-toggle:focus-visible,
 .nav-mobile-book:focus-visible,
@@ -155,7 +153,7 @@ h3 {
   border-radius: var(--radius-full);
   background: none;
   color: var(--color-action-secondary-fg);
-  font-size: var(--font-size-control-md);
+  font-size: calc(var(--font-size-control-md) * var(--text-scale, 1));
   font-weight: bold;
   line-height: 1;
   text-decoration: none;
@@ -196,12 +194,12 @@ h3 {
   .button-secondary.nav-button-secondary {
     margin-right: 8px;
     padding: 0 16px;
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
   }
 
   .button.nav-button {
     padding: 0 18px;
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
   }
 }
 
@@ -614,111 +612,13 @@ video {
 }
 
 /* ==============================================
-   DARK MODE TOGGLE BUTTON
-   ============================================== */
-.dark-mode-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 8px;
-  margin-left: 12px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-text-primary);
-  cursor: pointer;
-  transition: background 0.2s;
-  flex-shrink: 0;
-}
-
-/* Same switch as Glue's .g-theme-switch: sun · track with knob · moon, drawn
-   in the text colour. The knob sits by the sun in light mode and slides to
-   the moon in dark mode (26 = distance between the two knob positions in the
-   115 × 35 artwork). */
-.dark-mode-toggle svg {
-  display: block;
-  height: 22px;
-  width: auto;
-}
-
-.dark-mode-toggle .theme-switch-knob {
-  transition: transform 300ms cubic-bezier(.25, .46, .45, .94);
-}
-
-[data-theme="dark"] .dark-mode-toggle .theme-switch-knob {
-  transform: translateX(26px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dark-mode-toggle .theme-switch-knob {
-    transition: none;
-  }
-}
-
-@media (max-width: 479px) {
-  .dark-mode-toggle {
-    padding: 0 4px;
-  }
-
-  .dark-mode-toggle svg {
-    height: 18px;
-  }
-}
-
-.dark-mode-toggle:hover {
-  background: transparent;
-}
-
-/* ==============================================
-   LANGUAGE TOGGLE BUTTON
-   ============================================== */
-.lang-toggle {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  margin-left: 4px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  cursor: pointer;
-  transition: background 0.2s;
-  flex-shrink: 0;
-}
-
-.lang-toggle img.lang-icon {
-  display: block;
-  height: 22px;
-  width: auto;
-  border-radius: 0 !important;
-}
-
-.lang-toggle .lang-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--color-action-secondary-fg);
-  line-height: 1;
-}
-
-.lang-toggle:hover {
-  background: transparent;
-}
-
-/* ==============================================
-   MOBILE SIDEBAR EXTRAS (CV + language toggle)
+   MOBILE SIDEBAR EXTRAS (Book a call + CV)
    ============================================== */
 .nav-mobile-extras {
   display: none;
 }
 
 @media screen and (max-width: 991px) {
-  /* Hide lang toggle from top bar — it lives in the sidebar instead */
-  .nav-right .lang-toggle {
-    display: none;
-  }
-
   .nav-mobile-extras {
     display: flex;
     flex-direction: column;
@@ -745,7 +645,7 @@ video {
     text-align: center;
     padding: 0 20px;
     border-radius: var(--radius-full);
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     font-weight: 600;
     text-decoration: none;
     width: 100%;
@@ -770,7 +670,7 @@ video {
     text-align: center;
     padding: 0 20px;
     border-radius: var(--radius-full);
-    font-size: 14px;
+    font-size: calc(14px * var(--text-scale, 1));
     font-weight: 600;
     text-decoration: none;
     width: 100%;
@@ -993,9 +893,9 @@ video {
   margin: 6px 6px 6px 0;
   padding: 0 14px;
   border-radius: var(--radius-full);
-  font-size: var(--font-size-control-sm);
+  font-size: calc(var(--font-size-control-sm) * var(--text-scale, 1));
   font-weight: 500;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
@@ -1380,8 +1280,8 @@ button.tag-badge.activeBtn::before {
   padding: 0 48px;
   background-color: var(--color-action-primary-bg);
   color: var(--color-action-primary-fg);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 600;
   text-align: center;
 }
@@ -1470,14 +1370,6 @@ button.tag-badge.activeBtn::before {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* Theme switch on pages without a navbar (401): pinned top-right */
-.dark-mode-toggle--floating {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 100;
 }
 
 /* Utility pages (401 password page): dark versions of Webflow's beige page and white card */

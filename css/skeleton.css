@@ -173,8 +173,6 @@ html.skeleton-nav-loading .navbar .nav-button,
 html.skeleton-nav-loading .navbar .nav-button-secondary,
 html.skeleton-nav-loading .navbar .nav-mobile-book,
 html.skeleton-nav-loading .navbar .nav-mobile-cv,
-html.skeleton-nav-loading .navbar .dark-mode-toggle,
-html.skeleton-nav-loading .navbar .lang-toggle,
 html.skeleton-nav-loading .navbar .menu-button .menu-icon {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
@@ -206,16 +204,12 @@ html.skeleton-nav-loading .navbar .nav-button,
 html.skeleton-nav-loading .navbar .nav-button-secondary,
 html.skeleton-nav-loading .navbar .nav-mobile-book,
 html.skeleton-nav-loading .navbar .nav-mobile-cv,
-html.skeleton-nav-loading .navbar .dark-mode-toggle,
-html.skeleton-nav-loading .navbar .lang-toggle,
 html.skeleton-nav-loading .navbar .menu-button .menu-icon {
   border-radius: 999px !important;
 }
 
 /* Hide the icons/lines inside the skeleton blocks */
 html.skeleton-nav-loading .navbar .nav-link .hover-line,
-html.skeleton-nav-loading .navbar .dark-mode-toggle > *,
-html.skeleton-nav-loading .navbar .lang-toggle > *,
 html.skeleton-nav-loading .navbar .menu-button .menu-icon > * {
   visibility: hidden;
 }
@@ -234,7 +228,6 @@ html.skeleton-nav-loading .navbar .menu-button .menu-icon {
 /* Small phones: the logo placeholder (200px) leaves no room, so shrink the
    button pills visually (transform doesn't affect layout) to keep a gap */
 @media (max-width: 479px) {
-  html.skeleton-nav-loading .navbar .dark-mode-toggle,
   html.skeleton-nav-loading .navbar .menu-button .menu-icon {
     transform: scale(0.78);
   }
@@ -253,8 +246,6 @@ html.skeleton-nav-loading .navbar .menu-button .menu-icon {
   html.skeleton-nav-loading .navbar .nav-button-secondary,
   html.skeleton-nav-loading .navbar .nav-mobile-book,
   html.skeleton-nav-loading .navbar .nav-mobile-cv,
-  html.skeleton-nav-loading .navbar .dark-mode-toggle,
-  html.skeleton-nav-loading .navbar .lang-toggle,
   html.skeleton-nav-loading .navbar .menu-button .menu-icon,
   html.skeleton-text-loading .panel-contact .circle,
   html.skeleton-text-loading .wf-section .responsive-embed,

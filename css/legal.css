@@ -9,16 +9,16 @@
 .legal-lead {
   max-width: 640px;
   margin: 24px 0 0;
-  font-size: 18px;
-  line-height: 30px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: calc(30px * var(--text-scale, 1));
   color: #6877a7;
 }
 
 .legal {
   max-width: 760px;
   margin: 0 auto;
-  font-size: 16px;
-  line-height: 28px;
+  font-size: calc(16px * var(--text-scale, 1));
+  line-height: calc(28px * var(--text-scale, 1));
 }
 
 .legal-updated {
@@ -28,15 +28,15 @@
   border-radius: 999px;
   background: #f0f2f7;
   color: #6877a7;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 600;
 }
 
 .legal h2 {
   margin: 48px 0 12px;
-  font-size: 24px;
-  line-height: 32px;
+  font-size: calc(24px * var(--text-scale, 1));
+  line-height: calc(32px * var(--text-scale, 1));
   text-transform: none;
 }
 
@@ -82,18 +82,18 @@
 
 @media (max-width: 767px) {
   .legal-lead {
-    font-size: 16px;
-    line-height: 26px;
+    font-size: calc(16px * var(--text-scale, 1));
+    line-height: calc(26px * var(--text-scale, 1));
   }
 
   .legal {
-    font-size: 15px;
-    line-height: 26px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(26px * var(--text-scale, 1));
   }
 
   .legal h2 {
     margin-top: 36px;
-    font-size: 21px;
-    line-height: 28px;
+    font-size: calc(21px * var(--text-scale, 1));
+    line-height: calc(28px * var(--text-scale, 1));
   }
 }

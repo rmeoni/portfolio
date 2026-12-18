@@ -62,8 +62,8 @@ html {
   border-top-right-radius: 9px;
   background-color: #fff;
   color: #3898ec;
-  font-size: 11px;
-  line-height: 18px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(18px * var(--text-scale, 1));
   font-weight: 700;
   text-align: center;
 }
@@ -359,7 +359,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 10px;
   padding-top: 8px;
   padding-right: 6px;
@@ -633,7 +633,7 @@ html {
 .w-pagination-previous {
   display: block;
   color: #333;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   margin-left: 10px;
   margin-right: 10px;
   padding-top: 9px;
@@ -666,7 +666,7 @@ html {
 .w-pagination-next {
   display: block;
   color: #333;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   margin-left: 10px;
   margin-right: 10px;
   padding-top: 9px;
@@ -723,7 +723,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 10px;
   padding-top: 8px;
   padding-right: 6px;
@@ -958,7 +958,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 0px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1018,7 +1018,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1074,7 +1074,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1130,7 +1130,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1210,7 +1210,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1266,7 +1266,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1322,7 +1322,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1378,7 +1378,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 0px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1517,7 +1517,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1582,7 +1582,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1647,7 +1647,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1738,7 +1738,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1794,7 +1794,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1850,7 +1850,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1906,7 +1906,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -1962,7 +1962,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -2018,7 +2018,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 16px;
   padding-top: 8px;
   padding-right: 12px;
@@ -2074,7 +2074,7 @@ html {
   border-top-right-radius: 3px;
   display: block;
   height: 38px;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   margin-bottom: 0px;
   padding-top: 8px;
   padding-right: 12px;
@@ -2455,27 +2455,27 @@ html {
   }
 
   .w-commerce-commercecartquantity {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commerceaddtocartquantityinput {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutemailinput {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutshippingfullname {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutshippingstreetaddress {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutshippingstreetaddressoptional {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutrow {
@@ -2487,114 +2487,114 @@ html {
   }
 
   .w-commerce-commercecheckoutshippingcity {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutshippingstateprovince {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutshippingzippostalcode {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutshippingcountryselector {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutcardnumber {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutcardexpirationdate {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutcardsecuritycode {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutbillingfullname {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutbillingstreetaddress {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutbillingstreetaddressoptional {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutbillingcity {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutbillingstateprovince {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutbillingzippostalcode {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   .w-commerce-commercecheckoutbillingcountryselector {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 }
 
 body {
   font-family: Inter, sans-serif;
   color: #151515;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
 }
 
 h1 {
   margin-top: 0px;
   margin-bottom: 16px;
-  font-size: 48px;
-  line-height: 60px;
+  font-size: calc(48px * var(--text-scale, 1));
+  line-height: calc(60px * var(--text-scale, 1));
   font-weight: 700;
 }
 
 h2 {
   margin-top: 0px;
   margin-bottom: 16px;
-  font-size: 36px;
-  line-height: 48px;
+  font-size: calc(36px * var(--text-scale, 1));
+  line-height: calc(48px * var(--text-scale, 1));
   font-weight: 700;
 }
 
 h3 {
   margin-top: 0px;
   margin-bottom: 12px;
-  font-size: 24px;
-  line-height: 32px;
+  font-size: calc(24px * var(--text-scale, 1));
+  line-height: calc(32px * var(--text-scale, 1));
   font-weight: 700;
 }
 
 h4 {
   margin-top: 0px;
   margin-bottom: 12px;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: calc(20px * var(--text-scale, 1));
+  line-height: calc(28px * var(--text-scale, 1));
   font-weight: 700;
 }
 
 h5 {
   margin-top: 0px;
   margin-bottom: 16px;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: calc(17px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   font-weight: 700;
 }
 
 h6 {
   margin-top: 0px;
   margin-bottom: 16px;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 700;
 }
 
@@ -2617,8 +2617,8 @@ blockquote {
   margin-bottom: 24px;
   padding: 8px 30px;
   border-left: 2px solid #f96a4c;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: calc(17px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   text-align: left;
 }
 
@@ -2630,8 +2630,8 @@ figure {
 figcaption {
   margin-top: 12px;
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   text-align: center;
 }
 
@@ -2666,8 +2666,8 @@ figcaption {
   margin-bottom: 12px;
   border-radius: 4px;
   color: #f96a4c;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -2799,7 +2799,7 @@ figcaption {
   -webkit-transition: background-color 300ms ease;
   transition: background-color 300ms ease;
   color: #fff;
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
   cursor: pointer;
 }
 
@@ -2861,8 +2861,8 @@ figcaption {
   margin-left: 16px;
   padding: 2px 0px;
   color: #151515;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -2939,8 +2939,8 @@ figcaption {
 .logo-text {
   margin-bottom: 4px;
   margin-left: 12px;
-  font-size: 23px;
-  line-height: 32px;
+  font-size: calc(23px * var(--text-scale, 1));
+  line-height: calc(32px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -2965,8 +2965,8 @@ figcaption {
   -webkit-transition: color 400ms cubic-bezier(.25, .46, .45, .94), background-color 400ms cubic-bezier(.25, .46, .45, .94), border-color 400ms cubic-bezier(.25, .46, .45, .94);
   transition: color 400ms cubic-bezier(.25, .46, .45, .94), background-color 400ms cubic-bezier(.25, .46, .45, .94), border-color 400ms cubic-bezier(.25, .46, .45, .94);
   color: #fff;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 700;
   text-align: center;
   text-decoration: none;
@@ -3017,8 +3017,8 @@ figcaption {
 .button.small {
   height: 36px;
   padding: 10px 20px;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
 }
 
 .button.hidden {
@@ -3037,7 +3037,7 @@ figcaption {
 }
 
 .portfolio-links:hover {
-  font-size:15.5px;
+  font-size:calc(15.5px * var(--text-scale, 1));
 }
 .page-header {
   display: -webkit-box;
@@ -3063,8 +3063,8 @@ figcaption {
 
 .page-heading {
   margin-bottom: 0px;
-  font-size: 3.7vw;
-  line-height: 4.4vw;
+  font-size: calc(3.7vw * var(--text-scale, 1));
+  line-height: calc(4.4vw * var(--text-scale, 1));
 }
 
 .panel {
@@ -3154,12 +3154,12 @@ figcaption {
 .panel-text-label {
   margin-bottom: 4px;
   color: #979da9;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .panel-email {
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -3176,8 +3176,8 @@ figcaption {
 
 .panel-service {
   margin-right: 80px;
-  font-size: 14px;
-  line-height: 24px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3261,8 +3261,8 @@ figcaption {
   -ms-flex-align: start;
   align-items: flex-start;
   color: #fff;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: calc(17px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -3281,8 +3281,8 @@ figcaption {
   align-items: center;
   background-color: rgba(0, 0, 0, 0.08);
   color: hsla(0, 0%, 100%, 0.5);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
 }
 
 .footer-contact {
@@ -3349,8 +3349,8 @@ figcaption {
   -webkit-align-items: center;
   -ms-flex-align: center;
   align-items: center;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -3430,8 +3430,8 @@ figcaption {
   -webkit-transition: color 400ms cubic-bezier(.25, .46, .45, .94);
   transition: color 400ms cubic-bezier(.25, .46, .45, .94);
   color: #151515;
-  font-size: 15px;
-  line-height: 16px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 700;
 }
 
@@ -3482,8 +3482,8 @@ figcaption {
   -ms-flex-align: start;
   align-items: flex-start;
   color: #fff;
-  font-size: 13px;
-  line-height: 10px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(10px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -3544,8 +3544,8 @@ figcaption {
   -webkit-flex: 1;
   -ms-flex: 1;
   flex: 1;
-  font-size: 36px;
-  line-height: 48px;
+  font-size: calc(36px * var(--text-scale, 1));
+  line-height: calc(48px * var(--text-scale, 1));
   font-weight: 700;
 }
 
@@ -3585,8 +3585,8 @@ figcaption {
   -webkit-align-items: center;
   -ms-flex-align: center;
   align-items: center;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -3655,8 +3655,8 @@ figcaption {
 
 .skill-text {
   margin-top: 8px;
-  font-size: 11px;
-  line-height: 14px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(14px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -3683,8 +3683,8 @@ figcaption {
   background-color: #fff;
   box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.12);
   color: #666d7a;
-  font-size: 11px;
-  line-height: 14px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(14px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -3777,8 +3777,8 @@ figcaption {
 .work-card-description {
   margin-top: -4px;
   color: #666d7a;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
 }
 
 .work-card-categories {
@@ -3866,8 +3866,8 @@ figcaption {
   -webkit-transition: color 400ms cubic-bezier(.25, .46, .45, .94);
   transition: color 400ms cubic-bezier(.25, .46, .45, .94);
   color: #151515;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -3930,8 +3930,8 @@ figcaption {
 
 .dynamic-review-text {
   margin-top: 4px;
-  font-size: 20px;
-  line-height: 32px;
+  font-size: calc(20px * var(--text-scale, 1));
+  line-height: calc(32px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -4040,16 +4040,16 @@ figcaption {
   width: 120px;
   padding-top: 6px;
   padding-bottom: 6px;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   text-align: right;
 }
 
 .job-description {
   margin-bottom: 12px;
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .job-heading {
@@ -4092,8 +4092,8 @@ figcaption {
   -webkit-flex: 0 0 auto;
   -ms-flex: 0 0 auto;
   flex: 0 0 auto;
-  font-size: 60px;
-  line-height: 48px;
+  font-size: calc(60px * var(--text-scale, 1));
+  line-height: calc(48px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -4110,14 +4110,14 @@ figcaption {
 }
 
 .counter-name {
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale, 1));
   font-weight: 600;
 }
 
 .counter-description {
   color: #979da9;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .counter-description.shop-counter-descripton {
@@ -4258,8 +4258,8 @@ figcaption {
 
 .review-text {
   margin-top: 24px;
-  font-size: 22px;
-  line-height: 36px;
+  font-size: calc(22px * var(--text-scale, 1));
+  line-height: calc(36px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -4281,16 +4281,16 @@ figcaption {
 }
 
 .review-author {
-  font-size: 17px;
-  line-height: 28px;
+  font-size: calc(17px * var(--text-scale, 1));
+  line-height: calc(28px * var(--text-scale, 1));
   font-weight: 700;
 }
 
 .review-author-bio {
   margin-top: 4px;
   color: rgba(0, 0, 0, 0.5);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .tabs-content {
@@ -4376,8 +4376,8 @@ figcaption {
   padding: 4px 11px;
   border-radius: 32px;
   background-color: #f2f3f5;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   text-transform: uppercase;
 }
 
@@ -4392,8 +4392,8 @@ figcaption {
 .pricing-info {
   margin-bottom: 24px;
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .pricing-list {
@@ -4416,8 +4416,8 @@ figcaption {
   -webkit-align-items: flex-start;
   -ms-flex-align: start;
   align-items: flex-start;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .pricing-list-icon {
@@ -4456,8 +4456,8 @@ figcaption {
   border: 4px solid transparent;
   border-radius: 0px 0px 6px 6px;
   background-color: #f1ede9;
-  font-size: 10px;
-  line-height: 16px;
+  font-size: calc(10px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 700;
   text-align: center;
   letter-spacing: 1.5px;
@@ -4525,7 +4525,7 @@ figcaption {
   -webkit-flex: 1;
   -ms-flex: 1;
   flex: 1;
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
 }
 
 .accordion-plus {
@@ -4804,8 +4804,8 @@ figcaption {
   -ms-flex-align: center;
   align-items: center;
   color: #979da9;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -4856,8 +4856,8 @@ figcaption {
 .line-header-description {
   margin-top: 8px;
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .pagination-arrow {
@@ -5011,8 +5011,8 @@ figcaption {
   -ms-flex: 1;
   flex: 1;
   color: #979da9;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
 }
 
 .location-flag {
@@ -5023,14 +5023,14 @@ figcaption {
 .location-text {
   margin-top: 2px;
   color: #151515;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   font-weight: 600;
 }
 
 .text-large {
-  font-size: 24px;
-  line-height: 32px;
+  font-size: calc(24px * var(--text-scale, 1));
+  line-height: calc(32px * var(--text-scale, 1));
 }
 
 .services {
@@ -5142,8 +5142,8 @@ figcaption {
 
 .shop-item-description {
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .shop-item-name {
@@ -5165,16 +5165,16 @@ figcaption {
   border-radius: 32px;
   background-color: #f96a4c;
   color: #fff;
-  font-size: 11px;
-  line-height: 20px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 600;
 }
 
 .shop-item-price-old {
   margin-top: 6px;
   color: #979da9;
-  font-size: 11px;
-  line-height: 20px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   text-decoration: line-through;
 }
 
@@ -5192,7 +5192,7 @@ figcaption {
   padding-left: 5px;
   background-color: transparent;
   color: #151515;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
 }
 
 .shop-promo {
@@ -5239,8 +5239,8 @@ figcaption {
 .shop-slider-nav {
   height: 32px;
   padding-top: 8px;
-  font-size: 6px;
-  line-height: 20px;
+  font-size: calc(6px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .shop-slider-arrow {
@@ -5252,7 +5252,7 @@ figcaption {
   transition: color 400ms cubic-bezier(.25, .46, .45, .94), background-color 400ms cubic-bezier(.25, .46, .45, .94), -webkit-transform 400ms ease;
   transition: transform 400ms ease, color 400ms cubic-bezier(.25, .46, .45, .94), background-color 400ms cubic-bezier(.25, .46, .45, .94);
   transition: transform 400ms ease, color 400ms cubic-bezier(.25, .46, .45, .94), background-color 400ms cubic-bezier(.25, .46, .45, .94), -webkit-transform 400ms ease;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale, 1));
 }
 
 .shop-slider-arrow:hover {
@@ -5362,8 +5362,8 @@ figcaption {
   -webkit-flex: 1;
   -ms-flex: 1;
   flex: 1;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: calc(20px * var(--text-scale, 1));
+  line-height: calc(28px * var(--text-scale, 1));
   font-weight: 600;
 }
 
@@ -5402,8 +5402,8 @@ figcaption {
 
 .product-price-old {
   color: #979da9;
-  font-size: 15px;
-  line-height: 24px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   font-weight: 400;
   text-decoration: line-through;
 }
@@ -5473,8 +5473,8 @@ figcaption {
   margin-right: 8px;
   float: left;
   color: #f96a4c;
-  font-size: 52px;
-  line-height: 40px;
+  font-size: calc(52px * var(--text-scale, 1));
+  line-height: calc(40px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -5503,8 +5503,8 @@ figcaption {
   z-index: 3;
   margin-top: 12px;
   margin-bottom: 0px;
-  font-size: 36px;
-  line-height: 48px;
+  font-size: calc(36px * var(--text-scale, 1));
+  line-height: calc(48px * var(--text-scale, 1));
   text-align: center;
   text-transform: capitalize;
 }
@@ -5558,8 +5558,8 @@ figcaption {
   -ms-flex-align: center;
   align-items: center;
   color: #979da9;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -5580,8 +5580,8 @@ figcaption {
   border-radius: 6px;
   background-color: rgba(245, 67, 82, 0.08);
   color: #f54352;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -5596,7 +5596,7 @@ figcaption {
   margin: 0px;
   border: 1px none #000;
   background-color: transparent;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
 }
 
 .contact-form {
@@ -5619,8 +5619,8 @@ figcaption {
   border-radius: 8px;
   background-color: rgba(115, 206, 97, 0.1);
   color: #73ce61;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -5635,8 +5635,8 @@ figcaption {
   background-color: #f2f3f5;
   -webkit-transition: border-color 300ms ease, background-color 300ms ease;
   transition: border-color 300ms ease, background-color 300ms ease;
-  font-size: 14px;
-  line-height: 24px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
 }
 
 .select-wrapper:hover {
@@ -5681,8 +5681,8 @@ figcaption {
   background-color: #f2f3f5;
   -webkit-transition: border-color 200ms cubic-bezier(.25, .46, .45, .94), background-color 200ms cubic-bezier(.25, .46, .45, .94);
   transition: border-color 200ms cubic-bezier(.25, .46, .45, .94), background-color 200ms cubic-bezier(.25, .46, .45, .94);
-  font-size: 15px;
-  line-height: 24px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
 }
 
 .input:hover {
@@ -5732,16 +5732,16 @@ figcaption {
   height: 36px;
   margin-top: 4px;
   padding: 4px 8px;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   text-align: center;
 }
 
 .form-label {
   margin-top: 0px;
   margin-bottom: 10px;
-  font-size: 10px;
-  line-height: 16px;
+  font-size: calc(10px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   text-transform: uppercase;
 }
 
@@ -5756,8 +5756,8 @@ figcaption {
   -webkit-align-items: center;
   -ms-flex-align: center;
   align-items: center;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -5937,8 +5937,8 @@ figcaption {
 .form-text-bottom {
   margin-top: 16px;
   color: #979da9;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
 }
 
 .category-list {
@@ -6002,8 +6002,8 @@ figcaption {
   -ms-flex-align: center;
   align-items: center;
   color: #151515;
-  font-size: 20px;
-  line-height: 24px;
+  font-size: calc(20px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -6031,8 +6031,8 @@ figcaption {
   -webkit-align-items: flex-start;
   -ms-flex-align: start;
   align-items: flex-start;
-  font-size: 17px;
-  line-height: 24px;
+  font-size: calc(17px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
 }
 
 .work-decription {
@@ -6146,8 +6146,8 @@ figcaption {
 .work-nav-text {
   margin-bottom: 4px;
   color: #979da9;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .work-nav-button {
@@ -6214,8 +6214,8 @@ figcaption {
 
 .service-description {
   margin-top: 12px;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .service-card {
@@ -6449,8 +6449,8 @@ figcaption {
   border-radius: 6px;
   background-color: #f2f3f5;
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 500;
   text-align: center;
 }
@@ -6551,8 +6551,8 @@ figcaption {
   margin-right: auto;
   margin-left: auto;
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   text-align: center;
 }
 
@@ -6561,8 +6561,8 @@ figcaption {
   overflow: hidden;
   padding-bottom: 2px;
   color: #666d7a;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .now-list {
@@ -6586,7 +6586,7 @@ figcaption {
   -webkit-align-items: flex-start;
   -ms-flex-align: start;
   align-items: flex-start;
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale, 1));
   font-weight: 500;
   list-style-type: none;
 }
@@ -6630,8 +6630,8 @@ figcaption {
   border-color: #e4e8ed;
   border-radius: 4px;
   color: #151515;
-  font-size: 11px;
-  line-height: 20px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -6649,8 +6649,8 @@ figcaption {
 
 .empty-text {
   margin-bottom: 20px;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: calc(20px * var(--text-scale, 1));
+  line-height: calc(28px * var(--text-scale, 1));
   font-weight: 700;
 }
 
@@ -6720,7 +6720,7 @@ figcaption {
   align-items: center;
   border-radius: 50%;
   background-color: #fff;
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale, 1));
 }
 
 .cart-icon {
@@ -6777,8 +6777,8 @@ figcaption {
 
 .cart-licence {
   color: #666d7a;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .cart-item-info {
@@ -6815,8 +6815,8 @@ figcaption {
 
 .cart-item-price {
   color: #f96a4c;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 500;
 }
 
@@ -6889,8 +6889,8 @@ figcaption {
 .sg-color-name {
   margin-top: 12px;
   margin-bottom: 4px;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   font-weight: 700;
   text-align: center;
 }
@@ -6959,28 +6959,28 @@ figcaption {
 
 @media screen and (max-width: 991px) {
   h1 {
-    font-size: 40px;
-    line-height: 48px;
+    font-size: calc(40px * var(--text-scale, 1));
+    line-height: calc(48px * var(--text-scale, 1));
   }
 
   h2 {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: calc(32px * var(--text-scale, 1));
+    line-height: calc(40px * var(--text-scale, 1));
   }
 
   h4 {
-    font-size: 18px;
-    line-height: 24px;
+    font-size: calc(18px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   h5 {
-    font-size: 16px;
-    line-height: 22px;
+    font-size: calc(16px * var(--text-scale, 1));
+    line-height: calc(22px * var(--text-scale, 1));
   }
 
   h6 {
-    font-size: 14px;
-    line-height: 18px;
+    font-size: calc(14px * var(--text-scale, 1));
+    line-height: calc(18px * var(--text-scale, 1));
   }
 
   .wrapper {
@@ -7031,8 +7031,8 @@ figcaption {
     margin-left: 0px;
     padding: 12px 36px;
     color: #151515;
-    font-size: 17px;
-    line-height: 24px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
     text-transform: none;
   }
 
@@ -7047,8 +7047,8 @@ figcaption {
   }
 
   .page-heading {
-    font-size: 5.6vw;
-    line-height: 7vw;
+    font-size: calc(5.6vw * var(--text-scale, 1));
+    line-height: calc(7vw * var(--text-scale, 1));
   }
 
   .panel {
@@ -7061,14 +7061,14 @@ figcaption {
   }
 
   .panel-email {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .panel-service {
     margin-right: 44px;
-    font-size: 13px;
-    line-height: 20px;
+    font-size: calc(13px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .top-section {
@@ -7138,8 +7138,8 @@ figcaption {
   .hero-v1-info {
     padding-top: 32px;
     padding-left: 5%;
-    font-size: 26px;
-    line-height: 36px;
+    font-size: calc(26px * var(--text-scale, 1));
+    line-height: calc(36px * var(--text-scale, 1));
   }
 
   .dynamic-text-wrapper {
@@ -7168,8 +7168,8 @@ figcaption {
   }
 
   .dynamic-review-text {
-    font-size: 15px;
-    line-height: 24px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   .dynamic-review-avatar {
@@ -7180,8 +7180,8 @@ figcaption {
 
   .dinamic-review-info {
     margin-top: 4px;
-    font-size: 13px;
-    line-height: 20px;
+    font-size: calc(13px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .counters {
@@ -7210,8 +7210,8 @@ figcaption {
   }
 
   .review-text {
-    font-size: 20px;
-    line-height: 32px;
+    font-size: calc(20px * var(--text-scale, 1));
+    line-height: calc(32px * var(--text-scale, 1));
   }
 
   .client-logos {
@@ -7263,8 +7263,8 @@ figcaption {
   }
 
   .instagram-heading {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: calc(24px * var(--text-scale, 1));
+    line-height: calc(32px * var(--text-scale, 1));
   }
 
   .instagram-hover {
@@ -7405,8 +7405,8 @@ figcaption {
   }
 
   .post-heading {
-    font-size: 32px;
-    line-height: 40px;
+    font-size: calc(32px * var(--text-scale, 1));
+    line-height: calc(40px * var(--text-scale, 1));
   }
 
   .post-header {
@@ -7461,8 +7461,8 @@ figcaption {
   .category-link {
     margin-right: 14px;
     margin-left: 14px;
-    font-size: 17px;
-    line-height: 20px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .work-intro {
@@ -7505,8 +7505,8 @@ figcaption {
   }
 
   .work-nav-name {
-    font-size: 17px;
-    line-height: 24px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   .work-block {
@@ -7519,8 +7519,8 @@ figcaption {
   }
 
   .work-block-info {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .work-main-preview {
@@ -7585,8 +7585,8 @@ figcaption {
 
 @media screen and (max-width: 767px) {
   h2 {
-    font-size: 28px;
-    line-height: 36px;
+    font-size: calc(28px * var(--text-scale, 1));
+    line-height: calc(36px * var(--text-scale, 1));
   }
 
   .intro.margin {
@@ -7615,8 +7615,8 @@ figcaption {
   }
 
   .nav-link {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .logo {
@@ -7624,8 +7624,8 @@ figcaption {
   }
 
   .logo-text {
-    font-size: 20px;
-    line-height: 28px;
+    font-size: calc(20px * var(--text-scale, 1));
+    line-height: calc(28px * var(--text-scale, 1));
   }
 
   .button.nav-button {
@@ -7633,8 +7633,8 @@ figcaption {
   }
 
   .page-heading {
-    font-size: 7vw;
-    line-height: 8vw;
+    font-size: calc(7vw * var(--text-scale, 1));
+    line-height: calc(8vw * var(--text-scale, 1));
   }
 
   .panel {
@@ -7647,19 +7647,19 @@ figcaption {
 
   .panel-text-label {
     margin-bottom: 2px;
-    font-size: 12px;
-    line-height: 18px;
+    font-size: calc(12px * var(--text-scale, 1));
+    line-height: calc(18px * var(--text-scale, 1));
   }
 
   .panel-email {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .panel-service {
     margin-right: 10px;
-    font-size: 12px;
-    line-height: 18px;
+    font-size: calc(12px * var(--text-scale, 1));
+    line-height: calc(18px * var(--text-scale, 1));
   }
 
   .top-section {
@@ -7678,7 +7678,7 @@ figcaption {
   .panel-social-link {
     padding-right: 10px;
     padding-left: 10px;
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
   }
 
   .section-angle {
@@ -7734,7 +7734,7 @@ figcaption {
   }
 
   .counter-number {
-    font-size: 48px;
+    font-size: calc(48px * var(--text-scale, 1));
   }
 
   .testimonials-circle {
@@ -7749,13 +7749,13 @@ figcaption {
 
   .review-text {
     margin-top: 20px;
-    font-size: 17px;
-    line-height: 28px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(28px * var(--text-scale, 1));
   }
 
   .review-author {
-    font-size: 15px;
-    line-height: 24px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   .pricing {
@@ -7779,8 +7779,8 @@ figcaption {
   }
 
   .accordion-heading {
-    font-size: 17px;
-    line-height: 24px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   .accordion-text {
@@ -7803,8 +7803,8 @@ figcaption {
   }
 
   .instagram-heading {
-    font-size: 20px;
-    line-height: 28px;
+    font-size: calc(20px * var(--text-scale, 1));
+    line-height: calc(28px * var(--text-scale, 1));
   }
 
   .posts {
@@ -7864,8 +7864,8 @@ figcaption {
   }
 
   .post-heading {
-    font-size: 28px;
-    line-height: 36px;
+    font-size: calc(28px * var(--text-scale, 1));
+    line-height: calc(36px * var(--text-scale, 1));
   }
 
   .order-sidebar {
@@ -7895,8 +7895,8 @@ figcaption {
   }
 
   .work-nav-name {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .work-nav-button {
@@ -7957,8 +7957,8 @@ figcaption {
   .sg-color-name {
     margin-top: 10px;
     margin-bottom: 2px;
-    font-size: 11px;
-    line-height: 16px;
+    font-size: calc(11px * var(--text-scale, 1));
+    line-height: calc(16px * var(--text-scale, 1));
   }
 }
 
@@ -7980,8 +7980,8 @@ figcaption {
   }
 
   .page-heading {
-    font-size: 10vw;
-    line-height: 12vw;
+    font-size: calc(10vw * var(--text-scale, 1));
+    line-height: calc(12vw * var(--text-scale, 1));
   }
 
   .panel {
@@ -8006,13 +8006,13 @@ figcaption {
 
   .panel-text-label {
     margin-bottom: 4px;
-    font-size: 13px;
-    line-height: 20px;
+    font-size: calc(13px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .panel-email {
-    font-size: 17px;
-    line-height: 24px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   .panel-services {
@@ -8031,8 +8031,8 @@ figcaption {
     margin-top: 12px;
     margin-right: 0px;
     margin-bottom: 12px;
-    font-size: 15px;
-    line-height: 24px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   .panel-right {
@@ -8099,8 +8099,8 @@ figcaption {
   }
 
   .side-link {
-    font-size: 15px;
-    line-height: 20px;
+    font-size: calc(15px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .dynamic-works-intro {
@@ -8129,8 +8129,8 @@ figcaption {
   }
 
   .dynamic-review-text {
-    font-size: 17px;
-    line-height: 28px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(28px * var(--text-scale, 1));
   }
 
   .dynamic-review-avatar {
@@ -8227,8 +8227,8 @@ figcaption {
   }
 
   .instagram-heading {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: calc(24px * var(--text-scale, 1));
+    line-height: calc(32px * var(--text-scale, 1));
   }
 
   .post-card-content {
@@ -8287,8 +8287,8 @@ figcaption {
   }
 
   .location-text {
-    font-size: 13px;
-    line-height: 20px;
+    font-size: calc(13px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
   }
 
   .services {
@@ -8457,7 +8457,7 @@ figcaption {
 
   .category-link {
     height: 48px;
-    font-size: 15px;
+    font-size: calc(15px * var(--text-scale, 1));
   }
 
   .work-intro {
@@ -8507,8 +8507,8 @@ figcaption {
   }
 
   .work-nav-name {
-    font-size: 17px;
-    line-height: 24px;
+    font-size: calc(17px * var(--text-scale, 1));
+    line-height: calc(24px * var(--text-scale, 1));
   }
 
   .work-nav-text {

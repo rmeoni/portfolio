@@ -72,7 +72,7 @@
 .story-world .lbl {
   position: absolute; left: 0; top: 0; white-space: nowrap;
   background: var(--sw-chip-bg); color: var(--sw-chip-fg);
-  font-weight: 600; font-size: 13px; line-height: 16px;
+  font-weight: 600; font-size: calc(13px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1));
   padding: 7px 12px 7px 10px; border-radius: 999px;
   box-shadow: var(--sw-chip-shadow);
   display: flex; align-items: center; gap: 7px; opacity: 0;
@@ -80,7 +80,7 @@
 .story-world .lbl i { width: 8px; height: 8px; border-radius: 50%; background: var(--sw-chip-dot); display: block; }
 .story-world .lbl.coral { background: var(--sw-accent); color: #fff; }
 .story-world .lbl.coral i { background: #fff; }
-.story-world .lbl.small { font-size: 11px; padding: 5px 10px; }
+.story-world .lbl.small { font-size: calc(11px * var(--text-scale, 1)); padding: 5px 10px; }
 .story-world .lbl.muted { color: var(--sw-chip-muted); }
 
 
@@ -90,7 +90,7 @@
 .story-world .blk > * { opacity: 0; }
 .story-world .blk .k {
   /* mirrors .text-label */
-  color: var(--sw-kicker); font-size: 11px; line-height: 16px; font-weight: 600;
+  color: var(--sw-kicker); font-size: calc(11px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1)); font-weight: 600;
   letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 12px;
 }
 .story-world .blk h2 { color: var(--sw-title); margin: 0 0 16px; text-transform: none; }
@@ -102,7 +102,7 @@
   display: flex; align-items: center; gap: 22px;
 }
 .story-world .sw-counter {
-  font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.8px;
+  font-size: calc(11px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1)); font-weight: 600; letter-spacing: 0.8px;
   color: var(--sw-title); width: 60px;
 }
 .story-world .sw-track { width: 220px; height: 3px; background: var(--sw-track); border-radius: 3px; overflow: hidden; }
@@ -133,7 +133,7 @@
       rgba(var(--sw-fade-rgb), 0) 60%);
   }
   .story-world .sw-footer { left: 24px; }
-  .story-world .lbl { font-size: 11px; padding: 5px 9px; }
+  .story-world .lbl { font-size: calc(11px * var(--text-scale, 1)); padding: 5px 9px; }
   /* On mobile the copy sits at the bottom, under the fade gradient. Floating
      3D labels that drift into that area show through the fade as ghosted
      text behind the headings, so fade the label layer out above the copy. */
@@ -154,7 +154,7 @@
   height: var(--size-control-sm); min-width: var(--size-control-sm); padding: 0; border: 0; border-radius: var(--radius-full);
   background: var(--sw-chip-bg); color: var(--sw-title);
   box-shadow: var(--sw-chip-shadow); cursor: pointer;
-  font: inherit; font-size: 11px; line-height: 16px; font-weight: 600;
+  font: inherit; font-size: calc(11px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1)); font-weight: 600;
   letter-spacing: 0.8px; text-transform: uppercase;
 }
 /* Motion only for visitors who have not asked to reduce it */
@@ -168,7 +168,7 @@
   /* site .button-secondary look; only spacing/layout adjusted to sit beside Play */
   display: inline-flex; align-items: center; gap: 6px;
   height: var(--size-control-sm); padding: 0 16px; margin: 0; cursor: pointer;
-  font-family: inherit; font-size: 14px; line-height: 16px;
+  font-family: inherit; font-size: calc(14px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1));
 }
 .story-world .sw-skip svg { width: 12px; height: 12px; fill: currentColor; display: block; }
 .story-world .sw-skip:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }

@@ -50,8 +50,8 @@ body {
   min-height: 100%;
   background-color: #fff;
   font-family: Arial, sans-serif;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   color: #333;
 }
 img {
@@ -177,9 +177,9 @@ html[data-w-dynpage] [data-w-cloak] {
   background-color: #fff !important;
   border-radius: 3px !important;
   padding: 6px 8px 6px 6px !important;
-  font-size: 12px !important;
+  font-size: calc(12px * var(--text-scale, 1)) !important;
   opacity: 1.0 !important;
-  line-height: 14px !important;
+  line-height: calc(14px * var(--text-scale, 1)) !important;
   text-decoration: none !important;
   transform: none !important;
   margin: 0 !important;
@@ -206,33 +206,33 @@ h6 {
   margin-bottom: 10px;
 }
 h1 {
-  font-size: 38px;
-  line-height: 44px;
+  font-size: calc(38px * var(--text-scale, 1));
+  line-height: calc(44px * var(--text-scale, 1));
   margin-top: 20px;
 }
 h2 {
-  font-size: 32px;
-  line-height: 36px;
+  font-size: calc(32px * var(--text-scale, 1));
+  line-height: calc(36px * var(--text-scale, 1));
   margin-top: 20px;
 }
 h3 {
-  font-size: 24px;
-  line-height: 30px;
+  font-size: calc(24px * var(--text-scale, 1));
+  line-height: calc(30px * var(--text-scale, 1));
   margin-top: 20px;
 }
 h4 {
-  font-size: 18px;
-  line-height: 24px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: calc(24px * var(--text-scale, 1));
   margin-top: 10px;
 }
 h5 {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   margin-top: 10px;
 }
 h6 {
-  font-size: 12px;
-  line-height: 18px;
+  font-size: calc(12px * var(--text-scale, 1));
+  line-height: calc(18px * var(--text-scale, 1));
   margin-top: 10px;
 }
 p {
@@ -243,8 +243,8 @@ blockquote {
   margin: 0 0 10px 0;
   padding: 10px 20px;
   border-left: 5px solid #E2E2E2;
-  font-size: 18px;
-  line-height: 22px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: calc(22px * var(--text-scale, 1));
 }
 figure {
   margin: 0;
@@ -329,7 +329,7 @@ label {
   height: 38px;
   padding: 8px 12px;
   margin-bottom: 10px;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   line-height: 1.428571429;
   color: #333333;
   vertical-align: middle;
@@ -440,7 +440,7 @@ textarea.w-select {
 }
 .w-file-upload-uploading-btn {
   display: flex;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: normal;
   cursor: pointer;
   margin: 0;
@@ -458,7 +458,7 @@ textarea.w-select {
   background-color: #fafafa;
 }
 .w-file-upload-file-name {
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: normal;
   display: block;
 }
@@ -473,7 +473,7 @@ textarea.w-select {
 }
 .w-icon-file-upload-remove {
   margin: auto;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale, 1));
 }
 .w-file-upload-error-msg {
   display: inline-block;
@@ -482,12 +482,12 @@ textarea.w-select {
 }
 .w-file-upload-info {
   display: inline-block;
-  line-height: 38px;
+  line-height: calc(38px * var(--text-scale, 1));
   padding: 0 12px;
 }
 .w-file-upload-label {
   display: inline-block;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: normal;
   cursor: pointer;
   margin: 0;
@@ -800,8 +800,8 @@ textarea.w-select {
 }
 .w-widget-twitter-count-shim .w-widget-twitter-count-inner {
   position: relative;
-  font-size: 15px;
-  line-height: 12px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(12px * var(--text-scale, 1));
   text-align: center;
   color: #999;
   font-family: serif;
@@ -815,8 +815,8 @@ textarea.w-select {
   height: 28px;
 }
 .w-widget-twitter-count-shim.w--large .w-widget-twitter-count-inner {
-  font-size: 18px;
-  line-height: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: calc(18px * var(--text-scale, 1));
 }
 .w-widget-twitter-count-shim:not(.w--vertical) {
   margin-left: 5px;
@@ -889,8 +889,8 @@ textarea.w-select {
   margin-left: -4px;
 }
 .w-widget-twitter-count-shim.w--vertical .w-widget-twitter-count-inner {
-  font-size: 18px;
-  line-height: 22px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: calc(22px * var(--text-scale, 1));
 }
 .w-widget-twitter-count-shim.w--vertical.w--large {
   width: 76px;
@@ -1018,7 +1018,7 @@ textarea.w-select {
   cursor: pointer;
   overflow: hidden;
   color: white;
-  font-size: 40px;
+  font-size: calc(40px * var(--text-scale, 1));
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   tap-highlight-color: rgba(0, 0, 0, 0);
   -webkit-user-select: none;
@@ -1176,7 +1176,7 @@ textarea.w-select {
   left: 0;
   color: #fff;
   font-family: "Helvetica Neue", Helvetica, Ubuntu, "Segoe UI", Verdana, sans-serif;
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale, 1));
   line-height: 1.2;
   font-weight: 300;
   text-align: center;
@@ -1675,7 +1675,7 @@ textarea.w-select {
   position: relative;
   float: right;
   padding: 18px;
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale, 1));
   display: none;
   cursor: pointer;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);

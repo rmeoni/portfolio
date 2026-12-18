@@ -39,8 +39,8 @@
 .bc-lead {
   max-width: 640px;
   margin: 24px 0 0;
-  font-size: 18px;
-  line-height: 30px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: calc(30px * var(--text-scale, 1));
   color: var(--bc-muted);
 }
 
@@ -100,8 +100,8 @@
 .bc-sub {
   margin: 6px 0 20px;
   color: var(--bc-muted);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 /* ---------- Calendar ---------- */
@@ -147,7 +147,7 @@
 .bc-month {
   margin: 0 0 20px;
   color: var(--bc-muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 600;
   text-transform: capitalize;
 }
@@ -166,8 +166,8 @@
 .bc-weekdays span {
   text-align: center;
   color: var(--bc-muted);
-  font-size: 10px;
-  line-height: 16px;
+  font-size: calc(10px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -185,7 +185,7 @@
   background: transparent;
   color: var(--bc-text);
   font: inherit;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
@@ -252,7 +252,7 @@
   background: transparent;
   color: var(--bc-text);
   font: inherit;
-  font-size: 15px;
+  font-size: calc(15px * var(--text-scale, 1));
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -306,16 +306,16 @@
   border: 1.5px dashed var(--bc-border);
   border-radius: 16px;
   color: var(--bc-muted);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(22px * var(--text-scale, 1));
 }
 
 .bc-tz {
   margin: auto 0 0;
   padding-top: 20px;
   color: var(--bc-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: calc(12px * var(--text-scale, 1));
+  line-height: calc(18px * var(--text-scale, 1));
 }
 
 /* ---------- Form ---------- */
@@ -331,8 +331,8 @@
   display: block;
   margin-bottom: 8px;
   color: var(--bc-muted);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: calc(16px * var(--text-scale, 1));
   font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -349,16 +349,16 @@
   background: var(--bc-surface-alt);
   color: var(--bc-text);
   font: inherit;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: calc(22px * var(--text-scale, 1));
   transition: border-color 0.2s;
 }
 
 .bc-hint {
   margin: 6px 0 0;
   color: var(--bc-muted);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: calc(18px * var(--text-scale, 1));
 }
 
 .bc-field textarea {
@@ -391,8 +391,8 @@
   border-radius: 14px;
   background: var(--bc-selected-bg);
   color: var(--bc-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .bc-summary svg {
@@ -423,7 +423,7 @@
   border-radius: var(--radius-full);
   background-color: var(--color-action-primary-bg);
   color: var(--color-action-primary-fg);
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale, 1));
   font-weight: 700;
   text-align: center;
 }
@@ -440,8 +440,8 @@
 .bc-note {
   margin: 12px 0 0;
   color: var(--bc-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: calc(12px * var(--text-scale, 1));
+  line-height: calc(18px * var(--text-scale, 1));
   text-align: center;
 }
 
@@ -450,8 +450,8 @@
   margin: 0;
   padding: 12px 14px;
   border-radius: 12px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
 }
 
 .bc-status.is-error {
@@ -634,8 +634,8 @@
   }
 
   .bc-lead {
-    font-size: 16px;
-    line-height: 26px;
+    font-size: calc(16px * var(--text-scale, 1));
+    line-height: calc(26px * var(--text-scale, 1));
   }
 
   .bc-feature {
@@ -672,8 +672,8 @@
   background: var(--md-snackbar-bg);
   color: var(--md-snackbar-fg);
   font-family: Roboto, Inter, system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: calc(20px * var(--text-scale, 1));
   letter-spacing: 0.25px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
   opacity: 0;
@@ -699,7 +699,7 @@
   font-family: 'Material Symbols Rounded';
   font-weight: normal;
   font-style: normal;
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale, 1));
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
@@ -713,7 +713,7 @@
   flex: none;
   margin-right: 8px;
   color: var(--md-snackbar-icon);
-  font-size: 20px !important;
+  font-size: calc(20px * var(--text-scale, 1)) !important;
 }
 
 .md-snackbar-text {
@@ -731,9 +731,9 @@
   padding: 0 12px;
   border-radius: 20px;
   color: var(--md-snackbar-action) !important;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   font-weight: 500;
-  line-height: 20px;
+  line-height: calc(20px * var(--text-scale, 1));
   letter-spacing: 0.1px;
   text-decoration: none !important;
   white-space: nowrap;

@@ -4,7 +4,7 @@
      anywhere). Spanish for Spain, Latin America and other Spanish-speaking
      countries; English everywhere else. Runs before any other script reads
      localStorage.language, and never overrides a language the visitor picked
-     with the EN/ES toggle (stored as languageChosen). */
+     in the accessibility settings (stored as languageChosen). */
   var SPANISH_TZ_PREFIXES = [
     'America/Argentina/', 'Brazil/', 'Chile/', 'Mexico/'
   ];
@@ -56,8 +56,6 @@
 
   var CURRENT_SCRIPT = document.currentScript;
   var BASE_PATH = CURRENT_SCRIPT ? CURRENT_SCRIPT.src.replace(/js\/i18n\.js(?:\?.*)?$/, '') : '';
-  var LANG_ICON_LIGHT = BASE_PATH + 'images/language.svg';
-  var LANG_ICON_DARK  = BASE_PATH + 'images/language-dark.svg';
 
   var translations = {
     en: {
@@ -70,8 +68,6 @@
       'nav-download-cv':  'Download CV',
 
       /* ── Accessible names for icon-only controls ── */
-      'a11y-theme-toggle':  'Dark mode',
-      'a11y-lang-toggle':   'Switch language',
       'a11y-back-to-top':   'Back to top',
       'a11y-carousel-prev': 'Previous image',
       'a11y-carousel-next': 'Next image',
@@ -319,7 +315,7 @@
       'adoptio-frustrations-ul':     '<li>Slow responses when adopting through social media or online platforms.</li><li>The welfare of the animals post-adoption.</li>',
 
       /* ── Coffee ── */
-      'coffee-title':           'Coffee Shop UX Research/Design',
+      'coffee-title':           'Coffee Shop UX Research/\u200bDesign',
       'coffee-intro':           'In this project, I followed the Design Thinking approach. I began with qualitative and quantitative research to define user personas and identify pain points. Next, I used a user journey map to ideate solutions and created wireframes and prototypes in Figma. Finally, I conducted usability testing to refine the design based on user feedback. Once the design was finalized, I developed the site using React.',
       'coffee-problem-p':       'The company faced significant challenges managing orders from their business-to-business (B2B) customers without an online store. Additionally, they were uncertain about the viability of transitioning to a subscription-based model for retail customers.',
       'coffee-goal-p':          'To conduct in-depth research to understand the coffee market landscape in the country, along with the specific needs of end users. The objective was to design a seamless online ordering system that would be accessible to a wide range of users while also gathering the insights needed to evaluate the feasibility of a subscription model.',
@@ -672,8 +668,6 @@
       'nav-download-cv':  'Descargar CV',
 
       /* ── Nombres accesibles de controles con solo icono ── */
-      'a11y-theme-toggle':  'Modo oscuro',
-      'a11y-lang-toggle':   'Cambiar idioma',
       'a11y-back-to-top':   'Volver arriba',
       'a11y-carousel-prev': 'Imagen anterior',
       'a11y-carousel-next': 'Imagen siguiente',
@@ -921,7 +915,7 @@
       'adoptio-frustrations-ul':     '<li>Respuestas lentas al adoptar a través de redes sociales o plataformas en línea.</li><li>El bienestar de los animales después de la adopción.</li>',
 
       /* ── Coffee ── */
-      'coffee-title':           'Investigación/Diseño UX para Café',
+      'coffee-title':           'Investigación/\u200bDiseño UX para Café',
       'coffee-intro':           'En este proyecto, seguí el enfoque de Design Thinking. Comencé con investigación cualitativa y cuantitativa para definir perfiles de usuario e identificar puntos de dolor. Luego, usé un mapa de viaje del usuario para idear soluciones y creé wireframes y prototipos en Figma. Finalmente, realicé pruebas de usabilidad para refinar el diseño y desarrollé el sitio con React.',
       'coffee-problem-p':       'La empresa enfrentaba importantes desafíos para gestionar pedidos de sus clientes empresariales (B2B) sin una tienda en línea. Además, tenía incertidumbre sobre la viabilidad de un modelo de suscripción para clientes minoristas.',
       'coffee-goal-p':          'Realizar una investigación exhaustiva para comprender el panorama del mercado del café y las necesidades específicas de los usuarios finales. El objetivo era diseñar un sistema de pedidos en línea accesible, a la vez que se recopilaban datos para evaluar la viabilidad de un modelo de suscripción.',
@@ -1265,13 +1259,6 @@
     }
   };
 
-  function updateLangIcon() {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.querySelectorAll('.lang-icon').forEach(function (icon) {
-      icon.src = isDark ? LANG_ICON_DARK : LANG_ICON_LIGHT;
-    });
-  }
-
   function applyLanguage(lang) {
     var t = translations[lang];
     if (!t) return;
@@ -1296,11 +1283,6 @@
       if (el.hasAttribute('title')) el.setAttribute('title', t[key]);
     });
 
-    // Language label: show the OTHER language (update all instances)
-    document.querySelectorAll('.lang-label').forEach(function (label) {
-      label.textContent = lang === 'en' ? 'ES' : 'EN';
-    });
-
     // html[lang] attribute for accessibility
     document.documentElement.lang = lang;
 
@@ -1317,29 +1299,22 @@
     return t[key] !== undefined ? t[key] : (translations.en[key] !== undefined ? translations.en[key] : key);
   };
 
-  // Expose so dark-mode applyTheme can call it
-  window.__updateLangIcon = updateLangIcon;
+  // Used by the language option in js/accessibility.js
+  window.__setLanguage = function (lang) {
+    if (!translations[lang]) return;
+    try { localStorage.setItem('languageChosen', '1'); } catch (e) {}
+    applyLanguage(lang);
+    if (typeof window.renderCurrentProjects === 'function') {
+      window.renderCurrentProjects();
+    }
+  };
 
   document.addEventListener('DOMContentLoaded', function () {
     var savedLang = localStorage.getItem('language') || 'en';
     applyLanguage(savedLang);
-    updateLangIcon();
     // projects.js renders before this file loads; redraw if it used another language
     if (savedLang !== 'en' && typeof window.renderCurrentProjects === 'function') {
       window.renderCurrentProjects();
     }
-
-    document.querySelectorAll('.lang-toggle').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var current = localStorage.getItem('language') || 'en';
-        var next = current === 'en' ? 'es' : 'en';
-        try { localStorage.setItem('languageChosen', '1'); } catch (e) {}
-        applyLanguage(next);
-        updateLangIcon();
-        if (typeof window.renderCurrentProjects === 'function') {
-          window.renderCurrentProjects();
-        }
-      });
-    });
   });
 })();

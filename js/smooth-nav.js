@@ -1,4 +1,4 @@
-/* Smooth in-page navigation for index.html.
+/* Smooth in-page navigation, on every page with a back-to-top button.
    Replaces Webflow's anchor scroll (which fights the CSS `scroll-behavior: smooth`
    and stutters over the tall #story-sec) with one eased rAF animation that:
    - scales its duration with distance, so long jumps still feel continuous
