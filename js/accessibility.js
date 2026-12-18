@@ -85,8 +85,8 @@
     ui.spacing.setAttribute('aria-checked', String(toggles.spacing.on));
     ui.links.setAttribute('aria-checked', String(toggles.links.on));
     ui.theme.setAttribute('aria-checked', String(isDark()));
-    ui.en.setAttribute('aria-pressed', String(root.lang !== 'es'));
-    ui.es.setAttribute('aria-pressed', String(root.lang === 'es'));
+    ui.en.setAttribute('aria-pressed', String(root.lang.slice(0, 2) !== 'es'));
+    ui.es.setAttribute('aria-pressed', String(root.lang.slice(0, 2) === 'es'));
   }
 
   readAll();
@@ -148,7 +148,7 @@
   }
 
   function translate() {
-    var t = STRINGS[root.lang === 'es' ? 'es' : 'en'];
+    var t = STRINGS[root.lang.slice(0, 2) === 'es' ? 'es' : 'en'];
     ui.panel.querySelectorAll('[data-a11y-text]').forEach(function (el) {
       el.textContent = t[el.getAttribute('data-a11y-text')];
     });
@@ -211,7 +211,7 @@
 
     ['en', 'es'].forEach(function (lang) {
       ui[lang].addEventListener('click', function () {
-        if (window.__setLanguage && root.lang !== lang) window.__setLanguage(lang);
+        if (window.__setLanguage && root.lang.slice(0, 2) !== lang) window.__setLanguage(lang);
       });
     });
 
