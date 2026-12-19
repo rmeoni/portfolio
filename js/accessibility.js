@@ -246,19 +246,63 @@
     }).observe(bar);
   }
 
+  /* ---- Top bar ----
+     One row: when larger text does not fit, drop things step by
+     step. All of them are in the menu too. See .nav-fit-1 to 3 in the CSS. */
+  var navBar = null;
+
+  function fitNav() {
+    if (!navBar) return;
+    var row = navBar.querySelector('.navigation, .g-navbar__inner');
+    // While open, Webflow's menu is out of the row: measured when it closes
+    if (!row || navBar.querySelector('[data-nav-menu-open]')) return;
+    var webflow = navBar.classList.contains('w-nav');
+
+    function setLevel(level) {
+      [1, 2, 3].forEach(function (n) { root.classList.toggle('nav-fit-' + n, level >= n); });
+      // What Webflow's own CSS uses to swap the links for the menu button
+      if (webflow) navBar.setAttribute('data-collapse', level >= 2 ? 'all' : 'medium');
+    }
+
+    setLevel(0);
+    for (var level = 1; size > MIN && level <= 3 && row.scrollWidth > row.clientWidth + 1; level++) setLevel(level);
+  }
+
+  // Before first paint: as soon as the bar has been parsed
+  var parsing = new MutationObserver(function () {
+    navBar = document.querySelector('.navbar, .g-navbar');
+    if (!navBar || !navBar.nextElementSibling) return;
+    parsing.disconnect();
+    fitNav();
+  });
+  parsing.observe(root, { childList: true, subtree: true });
+
+  function watchNav() {
+    parsing.disconnect();
+    navBar = document.querySelector('.navbar, .g-navbar');
+    if (!navBar) return;
+    fitNav();
+    window.addEventListener('resize', fitNav);
+    window.addEventListener('load', fitNav);
+    if (document.fonts) document.fonts.ready.then(fitNav);
+    var menu = navBar.querySelector('.nav-menu');
+    if (menu) new MutationObserver(fitNav).observe(menu, { attributes: true, attributeFilter: ['data-nav-menu-open'] });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     build();
     bind();
     translate();
     syncUi();
     watchPromoBar();
+    watchNav();
     // i18n.js and the theme scripts change these attributes on <html>
-    new MutationObserver(function () { translate(); syncUi(); })
+    new MutationObserver(function () { translate(); syncUi(); requestAnimationFrame(fitNav); })
       .observe(root, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
   });
 
   // Keep other open tabs in step
   window.addEventListener('storage', function (e) {
-    if (e.key === SIZE_KEY || /^a11y/.test(e.key || '')) { readAll(); apply(); }
+    if (e.key === SIZE_KEY || /^a11y/.test(e.key || '')) { readAll(); apply(); fitNav(); }
   });
 })();

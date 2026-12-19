@@ -11,28 +11,187 @@
   --text-scale: var(--user-text-scale, 1);
 }
 
-/* The top bar keeps its size: it is one row with a fixed height. The
-   slide-out menu scales like the page. */
-.navbar {
-  --text-scale: 1;
-}
-
-@media screen and (max-width: 991px) {
-  .navbar .nav-menu {
-    --text-scale: var(--user-text-scale, 1);
-  }
-}
-
 /* ---- Layout above 1.0x ----
    Scoped to .text-scaled, so at 1.0x the site is unchanged. Fixed heights
    become minimums and long words may break instead of leaving the screen. */
-html.text-scaled :is(.button, .button-secondary, .nav-mobile-book, .nav-mobile-cv):not(.nav-button, .nav-button-secondary) {
+html.text-scaled :is(.button, .button-secondary, .nav-mobile-book, .nav-mobile-cv) {
   height: auto;
   min-height: var(--size-control-lg);
   padding-top: 8px;
   padding-bottom: 8px;
   line-height: 1.3;
   white-space: normal;
+}
+
+/* ---- Top bar ----
+   Its text scales too. It stays one row of the same height, so
+   accessibility.js measures it and, only when it does not fit, adds:
+   .nav-fit-1  hide the secondary button (it is also in the menu)
+   .nav-fit-2  move the links into the menu button, as on tablets
+   .nav-fit-3  hide the primary button (it is also in the menu)
+   .navbar is the portfolio's bar; .g-navbar is Glue's (404, freelance pages). */
+html.text-scaled :is(.nav-button, .nav-button-secondary, .g-navbar__inner .g-button) {
+  white-space: nowrap !important;
+}
+
+html.text-scaled :is(.navigation .nav-link, .g-navbar__links) {
+  white-space: nowrap;
+}
+
+html.text-scaled :is(.g-navbar__brand, .g-navbar__links, .g-navbar__actions) {
+  flex: none;
+}
+
+/* The logo and the menu icon grow less, so both fit on the smallest phones */
+html.text-scaled :is(.navbar .logo, .g-navbar .g-logo img) {
+  zoom: min(var(--user-text-scale, 1), 1.3);
+}
+
+html.text-scaled :is(.navbar .menu-icon, .g-navbar__menu-button svg) {
+  transform: scale(min(var(--user-text-scale, 1), 1.5));
+}
+
+/* The menu scrolls when its larger text is taller than the screen */
+html.text-scaled .nav-menu[data-nav-menu-open] {
+  box-sizing: border-box;
+  max-height: 100vh;                /* Webflow makes it as tall as the page */
+  max-height: 100dvh;
+  padding-bottom: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html.text-scaled .g-navbar__panel {
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+html.nav-fit-1 :is(.navbar .nav-button-secondary, .g-navbar__actions .g-button--secondary),
+html.nav-fit-3 :is(.navbar .nav-button, .g-navbar__actions .g-button) {
+  display: none !important;
+}
+
+/* From 992px the links are normally in the bar: give them the menu styles
+   they have below that width (uxrodrigo.webflow.css and custom.css) */
+@media screen and (min-width: 992px) {
+  html.nav-fit-2 .navigation {
+    grid-template-columns: auto auto;
+  }
+
+  html.nav-fit-2 .navbar .nav-menu {
+    z-index: 10;
+    width: 380px;
+    padding-top: 88px;
+    background-color: #fff;
+    text-align: left;
+  }
+
+  html[data-theme="dark"].nav-fit-2 .navbar .nav-menu {
+    background-color: #111 !important;
+  }
+
+  html.nav-fit-2 .navbar .nav-menu .nav-link {
+    display: block;
+    margin-right: 0;
+    margin-left: 0;
+    padding: 12px 36px;
+    font-size: calc(17px * var(--text-scale));
+    line-height: calc(24px * var(--text-scale));
+    text-transform: none;
+  }
+
+  html.nav-fit-2 .navbar .nav-menu .nav-link::after,
+  html.nav-fit-2 .navbar .nav-menu .hover-line {
+    display: none;
+  }
+
+  html.nav-fit-2 .navbar .nav-menu .nav-link.is-active {
+    color: var(--color-text-accent);
+  }
+
+  html.nav-fit-2 .navbar .menu-button {
+    z-index: 150;
+    background-color: transparent;
+  }
+
+  /* Webflow only animates the icon into an X below 992px */
+  html.nav-fit-2 .menu-icon > div {
+    transition: transform .2s, opacity .2s;
+  }
+
+  html.nav-fit-2 .w--open .menu-icon-line-top {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  html.nav-fit-2 .w--open .menu-icon-line-middle {
+    opacity: 0;
+  }
+
+  html.nav-fit-2 .w--open .menu-icon-line-bottom {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  html.nav-fit-2 .nav-mobile-extras {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 16px;
+    padding: 20px 20px 0;
+    border-top: 1px solid rgba(21, 49, 128, 0.12);
+  }
+
+  html[data-theme="dark"].nav-fit-2 .nav-mobile-extras {
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
+
+  html.nav-fit-2 :is(.nav-mobile-book, .nav-mobile-cv) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--size-control-md);
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    font-size: calc(14px * var(--text-scale));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  html.nav-fit-2 .nav-mobile-book {
+    background-color: var(--color-action-primary-bg);
+    color: var(--color-action-primary-fg);
+  }
+
+  html.nav-fit-2 .nav-mobile-book:hover {
+    background-color: var(--color-action-primary-bg-hover);
+  }
+
+  html.nav-fit-2 .nav-mobile-cv {
+    border: var(--border-width-control) solid var(--color-action-secondary-border);
+    color: var(--color-action-secondary-fg);
+  }
+
+  html.nav-fit-2 .nav-mobile-cv:hover {
+    background-color: var(--color-action-secondary-bg-hover);
+  }
+
+  html.nav-fit-2 .g-navbar__links {
+    display: none;
+  }
+
+  html.nav-fit-2 .g-navbar__menu-button {
+    display: inline-flex;
+  }
+
+  html.nav-fit-2 .g-navbar__panel[data-open="true"] {
+    display: block;
+  }
 }
 
 html.text-scaled .tag-badge {
@@ -153,8 +312,8 @@ html.text-scaled .promo-bar {
 
 /* ---- 404.html ----
    It uses the Glue stylesheet, whose sizes are tokens: scale the tokens and
-   rebuild the type styles made from them, everywhere except the top bar. */
-:is(.g-navbar__panel, main, .g-footer) {
+   rebuild the type styles made from them. */
+:is(.g-navbar, main, .g-footer) {
   --font-size-11: calc(11px * var(--text-scale));
   --font-size-13: calc(13px * var(--text-scale));
   --font-size-14: calc(14px * var(--text-scale));
@@ -190,11 +349,11 @@ html.text-scaled .promo-bar {
   --typography-label: var(--font-weight-semibold) var(--font-size-11)/var(--font-line-height-16) var(--font-family-sans);
 }
 
-html.text-scaled :is(.g-navbar__panel, .g-footer, main:has(.g-container)) {
+html.text-scaled :is(.g-navbar, .g-footer, main:has(.g-container)) {
   font: var(--typography-body);
 }
 
-html.text-scaled :is(.g-navbar__panel, main, .g-footer) .g-button {
+html.text-scaled :is(.g-navbar, main, .g-footer) .g-button {
   height: auto;
   min-height: var(--size-control-md);
   padding-block: 8px;
