@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="https://glue.uxrodrigo.com/dist/glue.css">
   <link rel="stylesheet" href="/css/accessibility.css">
   <script src="/js/accessibility.js"></script>
+  <script src="/js/site-chrome.js"></script>
   <script>
     /* Same theme and language keys as the rest of uxrodrigo.com: dark unless the visitor chose light. */
     (function () {
@@ -50,38 +51,7 @@
   <!-- End Google Tag Manager (noscript) -->
 <a class="g-skip-link" href="#main" data-t="skip">Skip to content</a>
 
-<header class="g-navbar">
-  <div class="g-container">
-    <div class="g-navbar__inner">
-      <a class="g-navbar__brand g-logo" href="/" data-t-label="home-label" aria-label="UXRodrigo, home"><img class="g-logo__on-light" src="https://glue.uxrodrigo.com/assets/logo/uxrodrigo-logo.svg" alt="" width="199" height="30"><img class="g-logo__on-dark" src="https://glue.uxrodrigo.com/assets/logo/uxrodrigo-logo-white.svg" alt="" width="199" height="30"></a>
-      <ul class="g-navbar__links">
-        <li><a class="g-navbar__link" href="/index.html#home-sec" data-t="nav-home">Home</a></li>
-        <li><a class="g-navbar__link" href="/index.html#portfolio-sec" data-t="nav-portfolio">Portfolio</a></li>
-        <li><a class="g-navbar__link" href="/index.html#story-sec" data-t="nav-about">About</a></li>
-        <li><a class="g-navbar__link" href="/index.html#contact-sec" data-t="nav-contact">Contact</a></li>
-        <li><a class="g-navbar__link" href="/index.html#glue-sec">Glue</a></li>
-      </ul>
-      <div class="g-navbar__actions">
-        <a class="g-button g-button--secondary g-button--md" href="/case-study/rodrigo_meono_resume_no_ref_compressed.pdf" download target="_blank" data-t="cv">Download CV</a>
-        <a class="g-button g-button--md" href="/book-a-call.html" data-t="book" data-t-href="book-href">Book a call</a>
-        <button class="g-icon-button g-icon-button--plain g-navbar__menu-button" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Open menu" data-t-label="menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav class="g-navbar__panel" id="menu" data-open="false" aria-label="Menu" data-t-label="menu-nav">
-      <ul>
-        <li><a class="g-navbar__link" href="/index.html#home-sec" data-t="nav-home">Home</a></li>
-        <li><a class="g-navbar__link" href="/index.html#portfolio-sec" data-t="nav-portfolio">Portfolio</a></li>
-        <li><a class="g-navbar__link" href="/index.html#story-sec" data-t="nav-about">About</a></li>
-        <li><a class="g-navbar__link" href="/index.html#contact-sec" data-t="nav-contact">Contact</a></li>
-        <li><a class="g-navbar__link" href="/index.html#glue-sec">Glue</a></li>
-      </ul>
-      <a class="g-button g-button--md g-button--block" href="/book-a-call.html" data-t="book" data-t-href="book-href">Book a call</a>
-      <a class="g-button g-button--secondary g-button--md g-button--block" href="/case-study/rodrigo_meono_resume_no_ref_compressed.pdf" download target="_blank" data-t="cv">Download CV</a>
-    </nav>
-  </div>
-</header>
+<script>SiteChrome.navbar({ style: 'glue' })</script>
 
 <main id="main">
   <section class="g-section g-section--angled-subtle">
@@ -126,35 +96,7 @@
   </section>
 </main>
 
-<footer class="g-footer">
-  <div class="g-container">
-    <div class="g-footer__main">
-      <nav class="g-footer__nav" aria-label="Footer" data-t-label="footer-nav">
-        <a href="/index.html#home-sec" data-t="nav-home">Home</a>
-        <a href="/index.html#portfolio-sec" data-t="nav-portfolio">Portfolio</a>
-        <a href="/index.html#story-sec" data-t="nav-about">About</a>
-        <a href="/index.html#contact-sec" data-t="nav-contact">Contact</a>
-        <a href="/index.html#glue-sec">Glue</a>
-      </nav>
-      <div class="g-footer__contact">
-        <h2 class="g-footer__title" data-t="footer-title">Let's get in touch</h2>
-        <p class="g-footer__text" data-t="footer-text">I'd love to hear from you! Please reach out.</p>
-        <div class="g-footer__email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20,4 L4,4 C2.9,4 2.01,4.9 2.01,6 L2,18 C2,19.1 2.9,20 4,20 L20,20 C21.1,20 22,19.1 22,18 L22,6 C22,4.9 21.1,4 20,4 Z M19.6,8.25 L12.53,12.67 C12.21,12.87 11.79,12.87 11.47,12.67 L4.4,8.25 C4.15,8.09 4,7.82 4,7.53 C4,6.86 4.73,6.46 5.3,6.81 L12,11 L18.7,6.81 C19.27,6.46 20,6.86 20,7.53 C20,7.82 19.85,8.09 19.6,8.25 Z"/></svg><a href="mailto:hello@uxrodrigo.com">hello@uxrodrigo.com</a></div>
-      </div>
-      <nav class="g-footer__links" aria-label="Social links" data-t-label="social-nav">
-        <a href="https://ixdf.org/members/rodrigo-meono?r=rodrigo-meono" target="_blank" rel="noopener">IxDF<span class="g-visually-hidden" data-t="new-tab"> (opens in a new tab)</span></a>
-        <a href="https://dribbble.com/uxrodrigo" target="_blank" rel="noopener">Dribbble<span class="g-visually-hidden" data-t="new-tab"> (opens in a new tab)</span></a>
-        <a href="https://www.linkedin.com/in/ux-rodrigo/" target="_blank" rel="noopener">LinkedIn<span class="g-visually-hidden" data-t="new-tab"> (opens in a new tab)</span></a>
-        <a href="https://www.goodreads.com/user/show/125711399-rodrigo-manuel" target="_blank" rel="noopener">Goodreads<span class="g-visually-hidden" data-t="new-tab"> (opens in a new tab)</span></a>
-        <a href="https://github.com/rmeoni" target="_blank" rel="noopener">GitHub<span class="g-visually-hidden" data-t="new-tab"> (opens in a new tab)</span></a>
-        <a href="https://wa.me/50231092159" target="_blank" rel="noopener">WhatsApp<span class="g-visually-hidden" data-t="new-tab"> (opens in a new tab)</span></a>
-      </nav>
-    </div>
-  </div>
-  <div class="g-footer__bottom">
-    <div class="g-container g-footer__bottom-inner"><span>© 2026 Rodrigo Meoño</span><span class="g-footer__dot" aria-hidden="true"></span><a href="/privacy-policy.html" data-t="privacy">Privacy Policy</a><span class="g-footer__dot" aria-hidden="true"></span><a href="/terms-of-service.html" data-t="terms">Terms of Service</a><span class="g-footer__dot" aria-hidden="true"></span><a href="https://glue.uxrodrigo.com" target="_blank" rel="noopener">Glue Design System</a></div>
-  </div>
-</footer>
+<script>SiteChrome.footer({ style: 'glue' })</script>
 
 <script>
 (function () {
@@ -162,7 +104,7 @@
   var strings = {
     en: {
       'skip': 'Skip to content', 'home-label': 'UXRodrigo, home',
-      'nav-home': 'Home', 'nav-portfolio': 'Portfolio', 'nav-about': 'About', 'nav-contact': 'Contact',
+      'nav-home': 'Home', 'nav-portfolio': 'Portfolio', 'nav-about': 'About', 'nav-companies': 'Companies', 'nav-contact': 'Contact',
       'cv': 'Download CV', 'book': 'Book a call', 'book-href': '/book-a-call.html',
       'menu': 'Open menu', 'menu-close': 'Close menu', 'menu-nav': 'Menu',
       'eyebrow': 'Error 404', 'title': "This page doesn't exist",
@@ -178,7 +120,7 @@
     },
     es: {
       'skip': 'Saltar al contenido', 'home-label': 'UXRodrigo, inicio',
-      'nav-home': 'Inicio', 'nav-portfolio': 'Portafolio', 'nav-about': 'Sobre mí', 'nav-contact': 'Contacto',
+      'nav-home': 'Inicio', 'nav-portfolio': 'Portafolio', 'nav-about': 'Sobre mí', 'nav-companies': 'Empresas', 'nav-contact': 'Contacto',
       'cv': 'Descargar CV', 'book': 'Agendar llamada', 'book-href': '/agendar-video-llamada.html',
       'menu': 'Abrir menú', 'menu-close': 'Cerrar menú', 'menu-nav': 'Menú',
       'eyebrow': 'Error 404', 'title': 'Esta página no existe',
