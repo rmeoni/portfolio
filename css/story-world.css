@@ -85,7 +85,7 @@
 
 /* progress */
 .story-world .sw-footer {
-  position: absolute; left: 96px; right: 56px; bottom: 40px;
+  position: absolute; left: 96px; right: 56px; bottom: 26px;
   display: flex; align-items: center; gap: 22px;
 }
 .story-world .sw-counter {
@@ -134,7 +134,7 @@
 /* play / pause / skip */
 .story-world .sw-controls {
   /* right: clears the site's fixed back-to-top button (44px at right 12px) */
-  position: absolute; right: 72px; bottom: 28px;
+  position: absolute; right: 72px; bottom: 12px; /* same bottom as the "up" button */
   display: flex; align-items: center; gap: 8px;
 }
 /* Glue icon button, primary, 44px */
@@ -155,7 +155,6 @@
 .story-world.sw-playing .sw-play .i-pause { display: block; }
 
 @media (max-width: 900px) {
-  .story-world .sw-controls { bottom: 26px; }
   .story-world .sw-footer { right: auto; gap: 14px; }
   .story-world .sw-track { width: 96px; }
   .story-world .sw-hint { display: none; }
@@ -163,7 +162,8 @@
 
 /* the back-to-top button is hidden from 767px down */
 @media (max-width: 767px) {
-  .story-world .sw-controls { right: 24px; }
+  .story-world .sw-controls { right: 24px; bottom: 26px; }
+  .story-world .sw-footer { bottom: 40px; }
 }
 
 /* phones: drop the Skip icon so the progress bar and the buttons fit in one row */
