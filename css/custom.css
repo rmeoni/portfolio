@@ -189,6 +189,43 @@ h3 {
   filter: brightness(calc(10 / 255));
 }
 
+/* Services line on the main page: four items, so the gaps shrink with the
+   screen to keep each one on its own two lines */
+.panel-services {
+  gap: 56px;
+}
+
+.panel-services .panel-service {
+  margin-right: 0;
+}
+
+@media screen and (min-width: 992px) and (max-width: 1279px) {
+  .panel-services {
+    gap: 16px;
+  }
+
+  .panel-services .panel-service {
+    font-size: calc(13px * var(--text-scale, 1));
+    line-height: calc(20px * var(--text-scale, 1));
+  }
+}
+
+/* Tablets: two by two beside the email. Phones keep the single column. */
+@media screen and (min-width: 480px) and (max-width: 991px) {
+  .panel-services {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 20px 24px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .panel-services {
+    gap: 0;
+  }
+}
+
 /* Email button on the main page: same blue as the primary buttons. In dark
    that blue is light, so the icon turns dark like the primary label. */
 .panel-contact :is(.circle, .circle-wave-1, .circle-wave-2) {

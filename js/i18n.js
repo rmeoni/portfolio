@@ -80,6 +80,7 @@
       'hero-line-3': 'communities',
 
       /* ── Panel ── */
+      'panel-service-exp': '13 Years of<br>Experience',
       'panel-service-1': 'Design for<br>Web and Mobile',
       'panel-service-2': 'Full-Stack Development with HTML, CSS, <br>Javascript, React, SQL',
       'panel-service-3': 'Product <br>Mockups',
@@ -96,7 +97,7 @@
 
       /* ── Experience ── */
       'exp-heading':     'My Experience',
-      'exp-description': 'Accomplished UX Designer and Developer with over 10 years of expertise in the tech industry, specializing in website design and development, design systems, and process automation. Proven ability to deliver effective solutions in dynamic, high-demand environments.',
+      'exp-description': 'Accomplished UX Designer and Developer with 13 years of experience in the tech industry, specializing in website design and development, design systems, and process automation. Proven ability to deliver effective solutions in dynamic, high-demand environments.',
       'exp-contact-btn': 'Contact me',
 
       'job-bareco':     "I worked on a year-long digitization project for Banco Industrial, one of Guatemala's largest banks. I was outsourced to help install new hardware for document scanning and update computer and server systems.",
@@ -682,6 +683,7 @@
       'hero-line-3': 'comunidades',
 
       /* ── Panel ── */
+      'panel-service-exp': '13 Años de<br>Experiencia',
       'panel-service-1': 'Diseño para<br>Web y Móvil',
       'panel-service-2': 'Desarrollo Full-Stack con HTML, CSS, <br>Javascript, React, SQL',
       'panel-service-3': 'Maquetas de <br>Producto',
@@ -698,7 +700,7 @@
 
       /* ── Experience ── */
       'exp-heading':     'Mi Experiencia',
-      'exp-description': 'Diseñador UX y Desarrollador con más de 10 años de experiencia en la industria tecnológica, especializado en diseño y desarrollo web, sistemas de diseño y automatización de procesos. Capacidad comprobada para entregar soluciones efectivas en entornos dinámicos y de alta demanda.',
+      'exp-description': 'Diseñador UX y Desarrollador con 13 años de experiencia en la industria tecnológica, especializado en diseño y desarrollo web, sistemas de diseño y automatización de procesos. Capacidad comprobada para entregar soluciones efectivas en entornos dinámicos y de alta demanda.',
       'exp-contact-btn': 'Contáctame',
 
       'job-bareco':     "Trabajé en un proyecto de digitalización de un año para Banco Industrial, uno de los bancos más grandes de Guatemala. Fui contratado para instalar nuevo hardware de escaneo de documentos y actualizar sistemas de computadoras y servidores.",
