@@ -221,6 +221,7 @@ const projects = {
         description_es: 'Mit Was Drin necesitaba un logo icónico y versátil que reflejara su visión y valores fundamentales. Trabajando estrechamente con el CEO, transformamos rápidamente un boceto en un diseño atemporal. El resultado es un logo que destaca tanto en plataformas digitales como en merchandising impreso. Este proyecto fue uno de los más entretenidos y gratificantes en los que he participado.',
         link: './detail_project_mwd_branding.html',
         image: './images/portfolio-thumb-16.png',
+        image_dark: './images/portfolio-thumb-16-dark.png',
         buttonText: 'View project',
         buttonText_es: 'Ver proyecto',
         target: "_self"
