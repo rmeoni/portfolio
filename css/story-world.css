@@ -13,11 +13,6 @@
   --sw-bg: #fff;
   --sw-view: #fff;
   --sw-fade-rgb: 255, 255, 255;
-  --sw-chip-bg: #fff;
-  --sw-chip-fg: #162971;
-  --sw-chip-dot: #6877A7;
-  --sw-chip-muted: #6877A7;
-  --sw-chip-shadow: 0 6px 18px rgba(22,41,113,0.14);
 
   position: relative;
   /* JS sets the exact height on load; this matches it to avoid a layout jump */
@@ -34,11 +29,6 @@
   --sw-bg: #000;
   --sw-view: #000;
   --sw-fade-rgb: 0, 0, 0;
-  --sw-chip-bg: #161B30;
-  --sw-chip-fg: #fff;
-  --sw-chip-dot: #97A3C3;
-  --sw-chip-muted: #97A3C3;
-  --sw-chip-shadow: 0 6px 18px rgba(0,0,0,0.5);
 }
 
 .story-world .sw-sticky {
@@ -69,20 +59,17 @@
 
 /* floating 3D labels */
 .story-world .sw-labels { position: absolute; inset: 0; pointer-events: none; }
+/* Glue badge: 28px, 15px bold, chip tokens. The shadow is Glue's
+   elevation.floating, because these float over the scene. */
 .story-world .lbl {
   position: absolute; left: 0; top: 0; white-space: nowrap;
-  background: var(--sw-chip-bg); color: var(--sw-chip-fg);
-  font-weight: 600; font-size: calc(13px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1));
-  padding: 7px 12px 7px 10px; border-radius: 999px;
-  box-shadow: var(--sw-chip-shadow);
-  display: flex; align-items: center; gap: 7px; opacity: 0;
+  display: inline-flex; align-items: center;
+  height: 28px; padding: 0 12px; border-radius: var(--radius-full);
+  background: var(--color-action-chip-bg); color: var(--color-action-chip-fg);
+  font-weight: 700; font-size: calc(15px * var(--text-scale, 1)); line-height: calc(20px * var(--text-scale, 1));
+  box-shadow: 0 0 14px rgba(0,0,0,0.2);
+  opacity: 0;
 }
-.story-world .lbl i { width: 8px; height: 8px; border-radius: 50%; background: var(--sw-chip-dot); display: block; }
-.story-world .lbl.coral { background: var(--sw-accent); color: var(--neutral-900); }
-.story-world .lbl.coral i { background: currentColor; }
-.story-world .lbl.small { font-size: calc(11px * var(--text-scale, 1)); padding: 5px 10px; }
-.story-world .lbl.muted { color: var(--sw-chip-muted); }
-
 
 /* chapter copy — sizes come from the site's own h2 / body / .text-label rules */
 .story-world .sw-text { position: absolute; left: 96px; top: 0; bottom: 0; width: 480px; text-align: left; }
@@ -133,7 +120,8 @@
       rgba(var(--sw-fade-rgb), 0) 60%);
   }
   .story-world .sw-footer { left: 24px; }
-  .story-world .lbl { font-size: calc(11px * var(--text-scale, 1)); padding: 5px 9px; }
+  /* the scene is small here: a tighter badge keeps the labels apart */
+  .story-world .lbl { height: 24px; padding: 0 8px; font-size: calc(13px * var(--text-scale, 1)); }
   /* On mobile the copy sits at the bottom, under the fade gradient. Floating
      3D labels that drift into that area show through the fade as ghosted
      text behind the headings, so fade the label layer out above the copy. */
@@ -146,40 +134,28 @@
 /* play / pause / skip */
 .story-world .sw-controls {
   /* right: clears the site's fixed back-to-top button (44px at right 12px) */
-  position: absolute; right: 72px; bottom: 32px;
+  position: absolute; right: 72px; bottom: 28px;
   display: flex; align-items: center; gap: 8px;
 }
-.story-world .sw-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: var(--size-control-sm); min-width: var(--size-control-sm); padding: 0; border: 0; border-radius: var(--radius-full);
-  background: var(--sw-chip-bg); color: var(--sw-title);
-  box-shadow: var(--sw-chip-shadow); cursor: pointer;
-  font: inherit; font-size: calc(11px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1)); font-weight: 600;
-  letter-spacing: 0.8px; text-transform: uppercase;
+/* Glue icon button, primary, 44px */
+.story-world .sw-play {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--size-control-md); height: var(--size-control-md); padding: 0;
+  border: 0; border-radius: var(--radius-full); cursor: pointer;
+  background: var(--color-action-primary-bg); color: var(--color-action-primary-fg);
+  transition: background-color .2s;
 }
-/* Motion only for visitors who have not asked to reduce it */
-@media (prefers-reduced-motion: no-preference) {
-  .story-world .sw-btn { transition: transform 0.15s ease, background 0.3s ease, color 0.3s ease; }
-  .story-world .sw-btn:hover { transform: translateY(-1px); }
-}
-.story-world .sw-btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-.story-world .sw-btn svg { width: 14px; height: 14px; fill: currentColor; display: block; }
-.story-world .sw-skip {
-  /* site .button-secondary look; only spacing/layout adjusted to sit beside Play */
-  display: inline-flex; align-items: center; gap: 6px;
-  height: var(--size-control-sm); padding: 0 16px; margin: 0; cursor: pointer;
-  font-family: inherit; font-size: calc(14px * var(--text-scale, 1)); line-height: calc(16px * var(--text-scale, 1));
-}
-.story-world .sw-skip svg { width: 12px; height: 12px; fill: currentColor; display: block; }
-.story-world .sw-skip:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-/* neutral-900 on coral-400 is 6.78:1 (white would be under 3:1) */
-.story-world .sw-play { background: var(--sw-accent); color: var(--neutral-900); }
+.story-world .sw-play:hover { background: var(--color-action-primary-bg-hover); }
+.story-world .sw-play:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+/* Skip is a .button-secondary, medium like the play button beside it */
+.story-world .sw-skip { height: var(--size-control-md); margin: 0; gap: 8px; }
+.story-world .sw-controls svg { width: 20px; height: 20px; fill: currentColor; display: block; flex: none; }
 .story-world .sw-play .i-pause,
 .story-world.sw-playing .sw-play .i-play { display: none; }
 .story-world.sw-playing .sw-play .i-pause { display: block; }
 
 @media (max-width: 900px) {
-  .story-world .sw-controls { bottom: 30px; }
+  .story-world .sw-controls { bottom: 26px; }
   .story-world .sw-footer { right: auto; gap: 14px; }
   .story-world .sw-track { width: 96px; }
   .story-world .sw-hint { display: none; }
@@ -188,4 +164,9 @@
 /* the back-to-top button is hidden from 767px down */
 @media (max-width: 767px) {
   .story-world .sw-controls { right: 24px; }
+}
+
+/* phones: drop the Skip icon so the progress bar and the buttons fit in one row */
+@media (max-width: 479px) {
+  .story-world .sw-controls .sw-skip svg { display: none; }
 }

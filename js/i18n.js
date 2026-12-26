@@ -81,9 +81,8 @@
 
       /* ── Panel ── */
       'panel-service-exp': '13 Years of<br>Experience',
-      'panel-service-1': 'Design for<br>Web and Mobile',
-      'panel-service-2': 'Full-Stack Development with HTML, CSS, <br>Javascript, React, SQL',
-      'panel-service-3': 'Product <br>Mockups',
+      'panel-service-1': 'UX Design for<br>Web and Mobile',
+      'panel-service-2': 'Full-Stack Development with HTML, CSS, <br>Javascript, React, Angular, Typescript, SQL, Node',
       'panel-cta':       "Let's get in touch!",
 
       /* ── Portfolio ── */
@@ -562,11 +561,11 @@
       "story-bubble-payment": "Payment due…",
       "story-bubble-try-tech": "Try tech!",
       "story-bubble-hello": "Hello, world!",
-      "story-sign-bank": "BANK",
-      "story-sign-mma-sub": "TRAIN · FOCUS · DEFEND",
+      "story-sign-bank": "Bank",
+      "story-sign-mma-sub": "Train · Focus · Defend",
       "story-sign-mma": "MMA",
-      "story-sign-guitar": "GUITAR",
-      "story-sign-tech": "TECH",
+      "story-sign-guitar": "Guitar",
+      "story-sign-tech": "Tech",
       "story-screen-updating": "Updating…",
       "story-screen-employee": "employee #1",
       "story-screen-sales": "Sales ↑",
@@ -684,9 +683,8 @@
 
       /* ── Panel ── */
       'panel-service-exp': '13 Años de<br>Experiencia',
-      'panel-service-1': 'Diseño para<br>Web y Móvil',
-      'panel-service-2': 'Desarrollo Full-Stack con HTML, CSS, <br>Javascript, React, SQL',
-      'panel-service-3': 'Maquetas de <br>Producto',
+      'panel-service-1': 'Diseño UX para<br>Web y Móvil',
+      'panel-service-2': 'Desarrollo Full-Stack con HTML, CSS, <br>Javascript, React, Angular, Typescript, SQL, Node',
       'panel-cta':       '¡Pongámonos en contacto!',
 
       /* ── Portfolio ── */
@@ -1165,11 +1163,11 @@
       "story-bubble-payment": "Pago pendiente…",
       "story-bubble-try-tech": "¡Prueba tecnología!",
       "story-bubble-hello": "¡Hola, mundo!",
-      "story-sign-bank": "BANCO",
-      "story-sign-mma-sub": "ENTRENA · ENFOCA · DEFIENDE",
+      "story-sign-bank": "Banco",
+      "story-sign-mma-sub": "Entrena · Enfoca · Defiende",
       "story-sign-mma": "MMA",
-      "story-sign-guitar": "GUITARRA",
-      "story-sign-tech": "TECNOLOGÍA",
+      "story-sign-guitar": "Guitarra",
+      "story-sign-tech": "Tecnología",
       "story-screen-updating": "Actualizando…",
       "story-screen-employee": "empleado #1",
       "story-screen-sales": "Ventas ↑",

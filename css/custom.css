@@ -113,7 +113,7 @@ h3 {
    Three variants (primary, secondary, icon) and one label, all on tokens,
    one rule per variant for both themes.
    Heights: lg (48) in forms and section CTAs, md (44) in the nav and for
-   icon buttons, sm (36) for labels and the story controls.
+   icon buttons and the story controls, sm (36) for labels.
    ============================================== */
 
 /* Primary. `.button.nav-button` is listed because Webflow paints
@@ -189,8 +189,8 @@ h3 {
   filter: brightness(calc(10 / 255));
 }
 
-/* Services line on the main page: four items, so the gaps shrink with the
-   screen to keep each one on its own two lines */
+/* Services line on the main page: the gaps shrink with the screen to
+   keep the items in one row, each on its own two lines */
 .panel-services {
   gap: 56px;
 }
@@ -201,7 +201,7 @@ h3 {
 
 @media screen and (min-width: 992px) and (max-width: 1279px) {
   .panel-services {
-    gap: 16px;
+    gap: 24px;
   }
 
   .panel-services .panel-service {
@@ -210,13 +210,17 @@ h3 {
   }
 }
 
-/* Tablets: two by two beside the email. Phones keep the single column. */
+/* Tablets: no room for one row beside the email, so two rows. Phones keep the single column. */
 @media screen and (min-width: 480px) and (max-width: 991px) {
   .panel-services {
     display: grid;
     grid-template-columns: auto auto;
     justify-content: start;
     gap: 20px 24px;
+  }
+
+  .panel-services .panel-service:last-child {
+    grid-column: 1 / -1;
   }
 }
 
