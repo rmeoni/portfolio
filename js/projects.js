@@ -92,6 +92,7 @@ const projects = {
         buttonText_es: 'Ver caso de estudio',
         target: '_self'
     },
+    /*
     cafedonlucas: {
         title: "Café Don Lucas",
         title_es: "Café Don Lucas",
@@ -105,6 +106,8 @@ const projects = {
         buttonText_es: 'Ver caso de estudio',
         target: "_self"
     },
+    */
+    /*
     prestio: {
         title: "Prestio App 3-Day Challenge: UX Design & Development",
         title_es: "Reto de 3 Días App Prestio: Diseño UX y Desarrollo",
@@ -118,6 +121,7 @@ const projects = {
         buttonText_es: 'Ver caso de estudio',
         target: "_self"
     },
+    */
     /* 
      windhillgrowers: {
         title: "Wind Hill Growers UI Design",
@@ -161,6 +165,7 @@ const projects = {
         target: "_self"
     },
     */
+    /*
     gummies_mockups: {
         title: 'Gummies Product Mockup',
         title_es: 'Mockup de Producto Gummies',
@@ -174,6 +179,8 @@ const projects = {
         buttonText_es: 'Ver proyecto',
         target: "_self"
     },
+    */
+    /*
     zoho_google_api: {
         title: 'Zoho Inventory to Google Sheets API',
         title_es: 'API de Zoho Inventory a Google Sheets',
@@ -187,6 +194,7 @@ const projects = {
         buttonText_es: 'Ver proyecto',
         target: "_self"
     },
+    */
     gflow_rebranding: {
         title: 'GFlow Re-branding',
         title_es: 'Rediseño de Marca GFlow',
@@ -213,6 +221,7 @@ const projects = {
         buttonText_es: 'Ver proyecto',
         target: "_self"
     },
+    /*
     mwd_branding: {
         title: 'Mit Was Drin Branding',
         title_es: 'Branding Mit Was Drin',
@@ -226,6 +235,7 @@ const projects = {
         buttonText_es: 'Ver proyecto',
         target: "_self"
     },
+    */
     glue_design_system: {
         title: 'Glue Design System',
         title_es: 'Sistema de Diseño Glue',
@@ -252,6 +262,7 @@ const projects = {
         buttonText_es: 'Leer más',
         target: "_self"
     },
+    /*
     whg_design_system: {
         title: 'Unity Design System',
         title_es: 'Sistema de Diseño Unity',
@@ -265,6 +276,7 @@ const projects = {
         buttonText_es: 'Leer más',
         target: "_self"
     },
+    */
     akisi_mockup: {
         title: 'Akisi Mobile POS Mockup',
         title_es: 'Mockup POS Móvil Akisi',
