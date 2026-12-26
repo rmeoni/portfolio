@@ -28,8 +28,6 @@
   --color-action-secondary-bg-hover: var(--navy-50);
   --color-action-chip-bg: var(--navy-50);
   --color-action-chip-fg: var(--navy-700);
-  --color-action-chip-bg-selected: var(--coral-600);
-  --color-action-chip-fg-selected: var(--white);
   --color-focus-ring: var(--coral-600);
   --color-action-disabled-bg: var(--neutral-100);
   --color-action-disabled-fg: var(--neutral-500);
@@ -62,8 +60,6 @@
   --color-action-secondary-bg-hover: var(--neutral-700);
   --color-action-chip-bg: var(--neutral-700);
   --color-action-chip-fg: var(--neutral-100);
-  --color-action-chip-bg-selected: var(--coral-400);
-  --color-action-chip-fg-selected: var(--neutral-900);
   --color-focus-ring: var(--coral-400);
   --color-action-disabled-bg: var(--neutral-800);
   --color-action-disabled-fg: var(--neutral-500);
@@ -114,10 +110,10 @@ h3 {
 
 /* ==============================================
    BUTTONS
-   Three variants (primary, secondary, icon) and one chip, all on tokens,
+   Three variants (primary, secondary, icon) and one label, all on tokens,
    one rule per variant for both themes.
    Heights: lg (48) in forms and section CTAs, md (44) in the nav and for
-   icon buttons, sm (36) for chips and the story controls.
+   icon buttons, sm (36) for labels and the story controls.
    ============================================== */
 
 /* Primary. `.button.nav-button` is listed because Webflow paints
@@ -165,6 +161,44 @@ h3 {
   background: var(--color-action-secondary-bg-hover);
 }
 
+/* Portfolio categories: secondary buttons where one stays selected.
+   The selected one takes the tag badge look (see TAG BADGES) and a check. */
+.project-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 8px;
+  padding-top: 12px;
+}
+
+/* Selected is not shown by color alone */
+.category-button.activeBtn::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 4.8 9.2 10 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 4.8 9.2 10 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Round coral circles (all projects, 401 lock): their white SVG icons take
+   neutral-900 like every label on coral. 10/255 turns #FFF into #0A0A0A. */
+.work-nav-icon,
+.lock-icon {
+  filter: brightness(calc(10 / 255));
+}
+
+/* Email button on the main page: same blue as the primary buttons. In dark
+   that blue is light, so the icon turns dark like the primary label. */
+.panel-contact :is(.circle, .circle-wave-1, .circle-wave-2) {
+  background-color: var(--color-action-primary-bg);
+}
+
+[data-theme="dark"] .panel-contact-icon {
+  content: url('../images/email.svg');
+}
+
 /* Vertical spacing for a button that sits in running content */
 .button-row {
   margin-top: 24px;
@@ -187,6 +221,12 @@ h3 {
 .button-secondary.nav-button-secondary {
   margin-right: 12px;
   padding: 0 22px;
+}
+
+/* The top bar is see-through over the pale blue page headers (#F4F7FF), where
+   the usual navy-50 hover cannot be seen: use the next step in light */
+html:not([data-theme="dark"]) .nav-button-secondary {
+  --color-action-secondary-bg-hover: var(--navy-100);
 }
 
 /* Smaller laptops: tighten both buttons so they clear the centered links */
@@ -893,10 +933,9 @@ video {
   margin: 6px 6px 6px 0;
   padding: 0 14px;
   border-radius: var(--radius-full);
-  font-size: calc(var(--font-size-control-sm) * var(--text-scale, 1));
-  font-weight: 500;
+  font-size: calc(var(--font-size-control-md) * var(--text-scale, 1));
+  font-weight: bold;
   line-height: calc(20px * var(--text-scale, 1));
-  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 200ms cubic-bezier(.25, .46, .45, .94), color 200ms cubic-bezier(.25, .46, .45, .94);
@@ -904,18 +943,18 @@ video {
 
 /* ==============================================
    TAG BADGES — states (both themes via tokens)
-   Default, hover, focus and selected must all look different:
-   hover changes the fill, focus gets the ring (see focus rules),
-   selected is coral.
+   One look for static labels (jobs, tools) and for the selected portfolio
+   category, which keeps the size and text of the buttons next to it.
    ============================================== */
-.tag-badge {
+.tag-badge,
+.category-button.activeBtn {
   background-color: var(--color-action-chip-bg);
   color: var(--color-action-chip-fg);
 }
 
-/* Filter chips are controls, so their edge must be 3:1 against the page */
-button.tag-badge {
-  border: 1px solid var(--color-border-control);
+/* Transparent, not removed, so the pill keeps its size when selected */
+.category-button.activeBtn {
+  border-color: transparent;
 }
 
 .tag-badge:hover {
@@ -931,29 +970,6 @@ button.tag-badge {
 
 .tag-badge.job-badge:hover {
   background-color: var(--color-action-chip-bg);
-}
-
-.tag-badge.activeBtn,
-.tag-badge.activeBtn:hover,
-.tag-badge.activeBtn:focus {
-  background-color: var(--color-action-chip-bg-selected);
-  border-color: var(--color-action-chip-bg-selected);
-  color: var(--color-action-chip-fg-selected);
-}
-
-/* Selected is not shown by color alone: a 12px check and heavier text */
-.tag-badge.activeBtn {
-  font-weight: 600;
-}
-
-button.tag-badge.activeBtn::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  margin-right: 6px;
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 4.8 9.2 10 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 4.8 9.2 10 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ==============================================

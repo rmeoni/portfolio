@@ -1,10 +1,10 @@
-// Portfolio filter chips: one is selected at a time. The selected chip gets
+// Portfolio category buttons: one is selected at a time. The selected one gets
 // .activeBtn for the look and aria-pressed="true" so screen readers announce
 // it as "pressed"; the rest get aria-pressed="false".
 var btnContainer = document.getElementById("project-btns");
 
 if (btnContainer) {
-  var btns = btnContainer.getElementsByClassName("tag-badge");
+  var btns = btnContainer.getElementsByClassName("category-button");
 
   var selectChip = function (chip) {
     for (var j = 0; j < btns.length; j++) {

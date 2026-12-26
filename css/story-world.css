@@ -78,8 +78,8 @@
   display: flex; align-items: center; gap: 7px; opacity: 0;
 }
 .story-world .lbl i { width: 8px; height: 8px; border-radius: 50%; background: var(--sw-chip-dot); display: block; }
-.story-world .lbl.coral { background: var(--sw-accent); color: #fff; }
-.story-world .lbl.coral i { background: #fff; }
+.story-world .lbl.coral { background: var(--sw-accent); color: var(--neutral-900); }
+.story-world .lbl.coral i { background: currentColor; }
 .story-world .lbl.small { font-size: calc(11px * var(--text-scale, 1)); padding: 5px 10px; }
 .story-world .lbl.muted { color: var(--sw-chip-muted); }
 
@@ -172,8 +172,8 @@
 }
 .story-world .sw-skip svg { width: 12px; height: 12px; fill: currentColor; display: block; }
 .story-world .sw-skip:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-/* Same tokens as a selected chip (the old #F86348 with white text was 3.06:1) */
-.story-world .sw-play { background: var(--color-action-chip-bg-selected); color: var(--color-action-chip-fg-selected); }
+/* neutral-900 on coral-400 is 6.78:1 (white would be under 3:1) */
+.story-world .sw-play { background: var(--sw-accent); color: var(--neutral-900); }
 .story-world .sw-play .i-pause,
 .story-world.sw-playing .sw-play .i-play { display: none; }
 .story-world.sw-playing .sw-play .i-pause { display: block; }

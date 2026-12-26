@@ -219,11 +219,11 @@
 
 .bc-day[aria-pressed="true"] {
   background: var(--bc-coral);
-  color: #fff;
+  color: var(--neutral-900);  /* 6.78:1; white would be under 3:1 */
 }
 
 .bc-day[aria-pressed="true"].is-today::after {
-  background: #fff;
+  background: currentColor;
 }
 
 .bc-day:focus-visible,
@@ -494,7 +494,7 @@
   width: 28px;
   height: 28px;
   fill: none;
-  stroke: #fff;
+  stroke: var(--neutral-900);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
